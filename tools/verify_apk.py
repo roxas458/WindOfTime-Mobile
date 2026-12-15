@@ -21,7 +21,12 @@ def inspect_elf(data):
         off = phoff + i * entsize
         kind = struct.unpack_from("<I", data, off)[0]
         if kind == 1:
-            aligns.append(struct.unpack_from("<Q", data, off + 48)[0])
+            file_offset, vaddr, _, file_size, mem_size, alignment = struct.unpack_from("<6Q", data, off + 8)
+            if file_size > mem_size or file_offset > len(data) or file_size > len(data) - file_offset:
+                raise ValueError("Invalid PT_LOAD file bounds")
+            if alignment > 1 and (alignment & (alignment - 1) or file_offset % alignment != vaddr % alignment):
+                raise ValueError("Invalid PT_LOAD alignment")
+            aligns.append(alignment)
     if not aligns:
         raise ValueError("No PT_LOAD segment")
     return min(aligns)

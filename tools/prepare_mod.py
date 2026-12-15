@@ -49,7 +49,7 @@ def prepare(source, destination, template):
             raise ValueError(f"Symbolic link in source root: {entry.name}")
         if entry.is_dir() and entry.name.lower() in DATA_DIRS:
             candidates.extend(p for p in entry.rglob("*") if p.is_file() or p.is_symlink())
-        elif entry.is_file() and ARCHIVE.search(entry.name):
+        elif entry.is_file() and ARCHIVE.search(entry.name) and entry.name.casefold() != "thumbs.db":
             candidates.append(entry)
     seen, archives, scripts, configs = {}, 0, 0, 0
     for p in candidates:
@@ -77,6 +77,9 @@ def prepare(source, destination, template):
     baseline = template.read_bytes()
     config = merge_config(fs.read_bytes(), baseline) if fs.is_file() else baseline
     destination.parent.mkdir(parents=True, exist_ok=True)
+    required_bytes = sum(p.stat().st_size for p in candidates) + len(config)
+    if shutil.disk_usage(destination.parent).free < required_bytes:
+        raise ValueError("Insufficient free space for the copied profile")
     with tempfile.TemporaryDirectory(prefix=".wot-stage-", dir=destination.parent) as tmp:
         staged = Path(tmp) / "profile"
         staged.mkdir()

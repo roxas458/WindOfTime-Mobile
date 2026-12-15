@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.5-dev\""
+      "versionName \"0.5.0-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 9"
+      "versionCode 10"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -201,6 +201,10 @@
     [
       "    Objects.Unload();\n    IR_Release();",
       "    Objects.Unload();\n    IR_Release();\n    Msg(\"* World unload: object and input cleanup completed\");"
+    ],
+    [
+      "    hdrLEVEL H;\n    fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));",
+      "    hdrLEVEL H{};\n    const bool headerLoaded = fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));\n    R_ASSERT2(headerLoaded, \"Missing level header chunk\");"
     ]
   ],
   "src/Layers/xrRenderGL/glTexture.cpp": [
@@ -223,6 +227,18 @@
     [
       "    int img_loaded_lod = is_target_cube(texture.target()) ? 0 : get_texture_load_lod(fn);\n    ret_msize = calc_texture_size(img_loaded_lod, mip_cnt, img_size);",
       "    const size_t uploaded_bytes = texture.size();\n    ret_msize = static_cast<u32>(uploaded_bytes > 0xffffffffu ? 0xffffffffu : uploaded_bytes);"
+    ],
+    [
+      "int get_texture_load_lod(LPCSTR fn)\n{\n    CInifile::Sect& sect = pSettings->r_section(\"reduce_lod_texture_list\");\n\n    for (const auto& item : sect.Data)\n    {\n        if (strstr(fn, item.first.c_str()))\n        {\n            if (psTextureLOD < 1)\n                return 0;\n            if (psTextureLOD < 3)\n                return 1;\n            return 2;\n        }\n    }\n\n    if (psTextureLOD < 2)\n        return 0;\n    if (psTextureLOD < 4)\n        return 1;\n    return 2;\n}\n\nu32 calc_texture_size(int lod, u32 mip_cnt, size_t orig_size)\n{\n    if (1 == mip_cnt)\n        return orig_size;\n\n    int _lod = lod;\n    float res = float(orig_size);\n\n    while (_lod > 0)\n    {\n        --_lod;\n        res -= res / 1.333f;\n    }\n    return iFloor(res);\n}\n\n",
+      ""
+    ],
+    [
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
+    ],
+    [
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
     ]
   ],
   "src/xrCore/Animation/SkeletonMotions.cpp": [
@@ -249,6 +265,10 @@
     [
       "            VERIFY2(bone_id != BI_NONE, \"Invalid remap index.\");",
       "            R_ASSERT2(bone_id != BI_NONE && bone_id < bones->size(), \"Invalid remap index.\");"
+    ],
+    [
+      "    MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));",
+      "    const bool motionCountLoaded = MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));\n    R_ASSERT3(motionCountLoaded, \"Missing motion count chunk:\", N);"
     ]
   ],
   "src/xrScriptEngine/script_process.cpp": [
@@ -297,6 +317,26 @@
     [
       "            m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);",
       "            if (m_startDialog)\n                m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);\n            else\n                Msg(\"! Main menu reload did not create a dialog\");"
+    ],
+    [
+      "                m_pMB_ErrDlgs.pop_back();\n                xr_delete(msgBox);",
+      "                // Preserve enum-to-template indices when a mod omits a dialog.\n                m_pMB_ErrDlgs.back() = nullptr;\n                xr_delete(msgBox);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);",
+      "    if (static_cast<size_t>(m_NeedErrDialog) < m_pMB_ErrDlgs.size() && m_pMB_ErrDlgs[m_NeedErrDialog])\n        m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);\n    else\n        Msg(\"! Main menu error dialog is unavailable\");"
+    ],
+    [
+      "        m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);",
+      "        if (m_pMB_ErrDlgs.size() > NoNewPatch && m_pMB_ErrDlgs[NoNewPatch])\n            m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());",
+      "    if (m_pMB_ErrDlgs.size() > SessionTerminate && m_pMB_ErrDlgs[SessionTerminate])\n        m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());"
+    ],
+    [
+      "    m_pMB_ErrDlgs[LoadingError]->SetText(Text);",
+      "    if (m_pMB_ErrDlgs.size() > LoadingError && m_pMB_ErrDlgs[LoadingError])\n        m_pMB_ErrDlgs[LoadingError]->SetText(Text);"
     ]
   ],
   "src/xrGame/ui/UIPdaWnd.cpp": [

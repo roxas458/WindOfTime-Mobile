@@ -37,6 +37,12 @@ class CompatibilityTests(unittest.TestCase):
             inspect_elf(elf(machine=62))
         with self.assertRaises(ValueError):
             inspect_elf(b"bad")
+        with self.assertRaises(ValueError):
+            inspect_elf(elf(alignment=12288))
+        invalid = elf()
+        struct.pack_into("<Q", invalid, 96, 999)
+        with self.assertRaises(ValueError):
+            inspect_elf(invalid)
     def test_apk(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "test.apk"
