@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.2-dev\""
+      "versionName \"0.4.3-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 6"
+      "versionCode 7"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -155,6 +155,34 @@
     [
       "            read_byte = _read(fd, src_data, dwSize);\n\n            VERIFY(static_cast<size_t>(read_byte) == dwSize);",
       "            read_byte = _read(fd, src_data, dwSize);\n            if (read_byte < 0 || static_cast<size_t>(read_byte) != dwSize)\n            {\n                xr_free(src_data);\n                return nullptr;\n            }"
+    ],
+    [
+      "    size = reader.r_u16();\n    size_real = reader.r_u32();",
+      "    R_ASSERT2(reader.elapsed() >= 2, \"Truncated archive directory entry\");\n    size = reader.r_u16();\n    R_ASSERT2(size >= ELEMENTS_SIZE && reader.elapsed() >= size,\n        \"Invalid archive directory entry size\");\n    size_real = reader.r_u32();"
+    ],
+    [
+      "    VERIFY(name_length < sizeof(name));",
+      "    R_ASSERT2(name_length < sizeof(name), \"Archive filename exceeds directory entry capacity\");"
+    ],
+    [
+      "        archive_file_header header{ *hdr };\n\n        string_path full;",
+      "        archive_file_header header{ *hdr };\n        R_ASSERT2(static_cast<size_t>(header.ptr) <= A.size &&\n            static_cast<size_t>(header.size_compr) <= A.size - static_cast<size_t>(header.ptr),\n            \"Archive file entry exceeds archive bounds\");\n\n        string_path full;"
+    ]
+  ],
+  "src/xrScriptEngine/script_engine.cpp": [
+    [
+      "    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))",
+      "    // UTF-8 BOM is not part of Lua source syntax.\n    if (tSize >= 3 && static_cast<unsigned char>(caBuffer[0]) == 0xEF &&\n        static_cast<unsigned char>(caBuffer[1]) == 0xBB &&\n        static_cast<unsigned char>(caBuffer[2]) == 0xBF)\n    {\n        caBuffer += 3;\n        tSize -= 3;\n    }\n    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))"
+    ],
+    [
+      "        const size_t total_size = str_len + tSize;\n        if (total_size >= scriptBufferSize)\n        {\n            scriptBufferSize = total_size;\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, scriptBufferSize);\n        }\n        xr_strcpy(scriptBuffer, total_size, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, tSize + str_len, caScriptName);",
+      "        if (tSize > static_cast<size_t>(-1) - str_len - 1)\n        {\n            script_log(LuaMessageType::Error, \"Script buffer size overflow: %s\", caScriptName);\n            return false;\n        }\n        const size_t total_size = str_len + tSize;\n        const size_t required = total_size + 1;\n        if (required > scriptBufferSize)\n        {\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, required);\n            scriptBufferSize = required;\n        }\n        xr_strcpy(scriptBuffer, required, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        scriptBuffer[total_size] = 0;\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, total_size, caScriptName);"
+    ]
+  ],
+  "src/xrCore/xr_ini.cpp": [
+    [
+      "    R_ASSERT(F);\n    Sect* Current = nullptr;",
+      "    R_ASSERT(F);\n    // Prevent cyclic or excessive include nesting from exhausting the stack.\n    static thread_local unsigned includeDepth = 0;\n    R_ASSERT2(includeDepth < 128, \"LTX include depth exceeded; possible cyclic include\");\n    struct IncludeDepthGuard\n    {\n        unsigned& depth;\n        explicit IncludeDepthGuard(unsigned& value) : depth(value) { ++depth; }\n        ~IncludeDepthGuard() { --depth; }\n    } includeGuard(includeDepth);\n    Sect* Current = nullptr;"
     ]
   ]
 }

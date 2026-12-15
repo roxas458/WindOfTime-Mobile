@@ -1,0 +1,4 @@
+{
+  "replacements": [],
+  "note": "Add an entry only after reviewing both files and testing the change. Fields: path (gamedata/...), before_sha256, after_sha256, review_note. Empty by design."
+}
