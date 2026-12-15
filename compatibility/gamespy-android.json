@@ -1,0 +1,38 @@
+{
+  "path": "Externals/GameSpy",
+  "revision": "3e434803d95c206c065c6172536b45c357bf3e21",
+  "patches": {
+    "src/GameSpy/common/linux/gsThreadLinux.c": [
+      [
+        "\t//should i destroy the attributes here?\n\tpthread_attr_destroy(&id.attr);",
+        "#if defined(__ANDROID__)\n\t// Bionic has no pthread_cancel. Wait until the worker releases its\n\t// references before the owner can free its context.\n\tpthread_join(id.thread, NULL);\n\tpthread_attr_destroy(&id.attr);\n#else\n\t//should i destroy the attributes here?\n\tpthread_attr_destroy(&id.attr);"
+      ],
+      [
+        "\tgsifree(&id.thread);\n}",
+        "\tgsifree(&id.thread);\n#endif\n}"
+      ],
+      [
+        "\tpthread_detach(id.thread);",
+        "#if !defined(__ANDROID__)\n\tpthread_detach(id.thread);\n#else\n\tGSI_UNUSED(id);\n#endif"
+      ],
+      [
+        "\t// destroy any leftover attributes associated with the thread\n\tpthread_attr_destroy(&id.attr);",
+        "#if defined(__ANDROID__)\n\tpthread_join(id.thread, NULL);\n#endif\n\t// destroy any leftover attributes associated with the thread\n\tpthread_attr_destroy(&id.attr);"
+      ],
+      [
+        "\t\t\t\"Failed to create thread\\r\\n\");\n\t\treturn -1;",
+        "\t\t\t\"Failed to create thread\\r\\n\");\n#if defined(__ANDROID__)\n\t\tpthread_attr_destroy(&id->attr);\n#endif\n\t\treturn -1;"
+      ]
+    ],
+    "src/GameSpy/common/gsPlatformUtil.c": [
+      [
+        "\t// finished resolving\n\thandle->finishedResolving = 1;\n\n\t// explicitly exit the thread to free resources\n\tgsiExitThread(handle->threadID);\n}\n#endif //_UNIX",
+        "\t// finished resolving\n#if defined(__ANDROID__)\n\t__atomic_store_n(&handle->finishedResolving, 1, __ATOMIC_RELEASE);\n#else\n\thandle->finishedResolving = 1;\n#endif\n\n\t// explicitly exit the thread to free resources\n\tgsiExitThread(handle->threadID);\n}\n#endif //_UNIX"
+      ],
+      [
+        "\tif(!handle->finishedResolving)\n\t\treturn GSI_STILL_RESOLVING_HOSTNAME;",
+        "#if defined(__ANDROID__)\n\tif(!__atomic_load_n(&handle->finishedResolving, __ATOMIC_ACQUIRE))\n#else\n\tif(!handle->finishedResolving)\n#endif\n\t\treturn GSI_STILL_RESOLVING_HOSTNAME;"
+      ]
+    ]
+  }
+}

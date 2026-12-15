@@ -17,10 +17,19 @@ def main():
         raise SystemExit("Engine HEAD does not match lock file")
     changes = json.loads((ROOT / "compatibility/android-patches.json").read_text())
     previous = json.loads((ROOT / "compatibility/android-patches-0.2.json").read_text())
+    dependency = json.loads((ROOT / "compatibility/gamespy-android.json").read_text())
+    sub = args.engine / dependency["path"]
+    subhead = subprocess.check_output(["git", "-C", str(sub), "rev-parse", "HEAD"], text=True).strip()
+    if subhead != dependency["revision"]:
+        raise SystemExit("GameSpy HEAD does not match pinned revision")
+    entries = [(args.engine, actual, relative, pairs, previous.get(relative, []))
+               for relative, pairs in changes.items()]
+    entries.extend((sub, subhead, relative, pairs, [])
+                   for relative, pairs in dependency["patches"].items())
     pending = []
-    for relative, pairs in changes.items():
-        path = args.engine / relative
-        original = subprocess.check_output(["git", "-C", str(args.engine), "show", f"{actual}:{relative}"]).decode("utf-8").replace("\r\n", "\n")
+    for checkout, revision, relative, pairs, prior_pairs in entries:
+        path = checkout / relative
+        original = subprocess.check_output(["git", "-C", str(checkout), "show", f"{revision}:{relative}"]).decode("utf-8").replace("\r\n", "\n")
         current = path.read_text(encoding="utf-8")
         patched = original
         for old, new in pairs:
@@ -30,7 +39,7 @@ def main():
         if current == patched:
             continue
         prior = original
-        for old, new in previous.get(relative, []):
+        for old, new in prior_pairs:
             if prior.count(old) != 1:
                 raise SystemExit(f"Ambiguous previous source anchor: {relative}")
             prior = prior.replace(old, new, 1)
@@ -40,7 +49,7 @@ def main():
     if not args.check:
         for path, content in pending:
             path.write_bytes(content.encode("utf-8"))
-    print(f"{len(pending)} files {'validated' if args.check else 'updated'}; {len(changes)-len(pending)} already patched")
+    print(f"{len(pending)} files {'validated' if args.check else 'updated'}; {len(entries)-len(pending)} already patched")
 
 if __name__ == "__main__":
     main()
