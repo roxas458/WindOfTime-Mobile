@@ -28,6 +28,7 @@ class PreflightTests(unittest.TestCase):
             (root / "gamedata/configs/system.ltx").write_text('#include "missing.ltx"\n')
             result = inspect(root)
             self.assertEqual(len(result["lua_import_candidates"]), 1)
+            self.assertEqual(result["lua_event_candidates"][0]["candidate"], "on_game_start")
             self.assertEqual(result["include_references"][0]["status"], "unknown-possibly-archived")
             self.assertFalse(result["campaign_verified"])
 

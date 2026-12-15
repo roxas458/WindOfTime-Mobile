@@ -9,7 +9,7 @@ import struct
 ARCHIVE = re.compile(r"\.(?:db[0-9a-z]*|xdb[0-9a-z]*)$", re.I)
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 LUA_IMPORT = re.compile(r'\b(?:require|dofile|loadfile)\s*\(?\s*["\']([^"\']+)["\']')
-LUA_EVENTS = re.compile(r'\bfunction\s+([A-Za-z_][\w.:]*(?:callback|on_game_start|on_game_load|on_game_save|on_register|on_unregister)[\w.:]*)\s*\(', re.I)
+LUA_EVENTS = re.compile(r'\bfunction\s+((?:[A-Za-z_][\w.:]*)?(?:callback|on_game_start|on_game_load|on_game_save|on_register|on_unregister)[\w.:]*)\s*\(', re.I)
 MAX_TEXT = 2 * 1024 * 1024
 MAX_CHUNKS = 100000
 
