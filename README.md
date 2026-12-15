@@ -2,7 +2,7 @@
 
 Unofficial native Android adaptation of S.T.A.L.K.E.R.: Wind of Time 1.3. Maintained by roxas458.
 
-**0.4.1-dev** — first campaign validation preparation. Version 0.4.0 successfully built 27 ARM64 native libraries with 16 KiB ELF alignment; no campaign boot or device installation verified.
+**0.4.2-dev** — archive bounds hardening and resource compatibility preflight. Version 0.4.0 successfully built 27 ARM64 native libraries with 16 KiB ELF alignment; no campaign boot or device installation verified.
 
 **Automatic builds are disabled.** GitHub Actions is manual-only.
 
@@ -13,6 +13,7 @@ Git, Python 3.10+, JDK 17, Android SDK 34, NDK 27.0.12077973, CMake 3.22.1. Conf
 .\scripts\Fetch-Engine.ps1
 python -m unittest discover -s tests -v
 .\scripts\Build-Android.ps1
+python tools/resource_preflight.py "C:\Games\Wind of Time" --output resource-preflight.json
 python tools/audit_compatibility.py "C:\Games\Wind of Time" --output audit.json
 python tools/prepare_mod.py "C:\Games\Wind of Time" "local-assets\cop"
 ```
@@ -21,4 +22,4 @@ For an existing patched checkout at the locked revision, skip Fetch-Engine.ps1. 
 
 Copy the prepared cop folder including the marker to /storage/emulated/0/WindOfTime-Mobile/ on a test device. Do not overwrite an existing installation. Retail overlays remain disabled until resource conflicts are reviewed. Native GLES is the default.
 
-For manual device validation and runtime log triage see [0.4.1 guide](docs/0.4.1.md). Public APK artifact upload requires a manual workflow dispatch after redistribution rights have been reviewed. Original assets are user-supplied. See [credits](AUTHORS.md) and [notices](THIRD_PARTY_NOTICES.md).
+See [0.4.2 resource preflight](docs/0.4.2.md). For manual device validation and runtime log triage see [0.4.1 guide](docs/0.4.1.md). Public APK artifact upload requires a manual workflow dispatch after redistribution rights have been reviewed. Original assets are user-supplied. See [credits](AUTHORS.md) and [notices](THIRD_PARTY_NOTICES.md).

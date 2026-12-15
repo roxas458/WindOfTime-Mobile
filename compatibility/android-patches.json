@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.1-dev\""
+      "versionName \"0.4.2-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 5"
+      "versionCode 6"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -137,6 +137,24 @@
     [
       "    private void updateJoystick(float x, float y) {",
       "    public void releaseAllInputs() {\n        mJoyPointerId = -1;\n        mJoyActive = false;\n        mJoyThumbX = mJoyBaseX;\n        mJoyThumbY = mJoyBaseY;\n        resetJoystickKeys();\n        mLookPointerId = -1;\n        for (TouchButton btn : mButtons) {\n            if (btn.isPressed) {\n                btn.isPressed = false;\n                sendButtonEvent(btn, false);\n            }\n            btn.pointerId = -1;\n        }\n        invalidate();\n    }\n\n    private void updateJoystick(float x, float y) {"
+    ]
+  ],
+  "src/xrCore/LocatorAPI.cpp": [
+    [
+      "    ::lseek(fd, 0L, SEEK_SET);\n\n    while (true)",
+      "    if (::lseek(fd, 0L, SEEK_SET) == -1)\n        return nullptr;\n\n    while (true)"
+    ],
+    [
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte != 4)\n            return nullptr;"
+    ],
+    [
+      "        read_byte = _read(fd, &tempSize, 4);\n        dwSize = tempSize;\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &tempSize, 4);\n        if (read_byte != 4)\n            return nullptr;\n        dwSize = tempSize;\n        const auto offset = ::lseek(fd, 0, SEEK_CUR);\n        if (offset < 0 || static_cast<size_t>(offset) > archiveSize ||\n            dwSize > archiveSize - static_cast<size_t>(offset))\n        {\n            Msg(\"[error] Invalid archive chunk bounds: %s\", archiveName);\n            return nullptr;\n        }"
+    ],
+    [
+      "            read_byte = _read(fd, src_data, dwSize);\n\n            VERIFY(static_cast<size_t>(read_byte) == dwSize);",
+      "            read_byte = _read(fd, src_data, dwSize);\n            if (read_byte < 0 || static_cast<size_t>(read_byte) != dwSize)\n            {\n                xr_free(src_data);\n                return nullptr;\n            }"
     ]
   ]
 }

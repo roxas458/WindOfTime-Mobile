@@ -48,13 +48,13 @@ jobs:
       - name: Upload verification report
         uses: actions/upload-artifact@v4
         with:
-          name: WindOfTime-0.4.1-validation
+          name: WindOfTime-0.4.2-validation
           path: build/
           if-no-files-found: error
       - name: Upload experimental APK (manual rights-reviewed run only)
         if: github.event_name == 'workflow_dispatch' && inputs.publish_test_apk
         uses: actions/upload-artifact@v4
         with:
-          name: WindOfTime-0.4.1-arm64-experimental
+          name: WindOfTime-0.4.2-arm64-experimental
           path: upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
