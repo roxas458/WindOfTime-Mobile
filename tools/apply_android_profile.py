@@ -21,12 +21,13 @@ def main():
     previous4 = json.loads((ROOT / "compatibility/android-patches-0.4.json").read_text())
     previous41 = json.loads((ROOT / "compatibility/android-patches-0.4.1.json").read_text())
     previous42 = json.loads((ROOT / "compatibility/android-patches-0.4.2.json").read_text())
+    previous43 = json.loads((ROOT / "compatibility/android-patches-0.4.3.json").read_text())
     dependency = json.loads((ROOT / "compatibility/gamespy-android.json").read_text())
     sub = args.engine / dependency["path"]
     subhead = subprocess.check_output(["git", "-C", str(sub), "rev-parse", "HEAD"], text=True).strip()
     if subhead != dependency["revision"]:
         raise SystemExit("GameSpy HEAD does not match pinned revision")
-    entries = [(args.engine, actual, relative, pairs, [previous.get(relative, []), previous3.get(relative, []), previous4.get(relative, []), previous41.get(relative, []), previous42.get(relative, [])])
+    entries = [(args.engine, actual, relative, pairs, [previous.get(relative, []), previous3.get(relative, []), previous4.get(relative, []), previous41.get(relative, []), previous42.get(relative, []), previous43.get(relative, [])])
                for relative, pairs in changes.items()]
     entries.extend((sub, subhead, relative, pairs, [])
                    for relative, pairs in dependency["patches"].items())

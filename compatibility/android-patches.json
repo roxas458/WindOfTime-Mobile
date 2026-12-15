@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.3-dev\""
+      "versionName \"0.4.4-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 7"
+      "versionCode 8"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -183,6 +183,72 @@
     [
       "    R_ASSERT(F);\n    Sect* Current = nullptr;",
       "    R_ASSERT(F);\n    // Prevent cyclic or excessive include nesting from exhausting the stack.\n    static thread_local unsigned includeDepth = 0;\n    R_ASSERT2(includeDepth < 128, \"LTX include depth exceeded; possible cyclic include\");\n    struct IncludeDepthGuard\n    {\n        unsigned& depth;\n        explicit IncludeDepthGuard(unsigned& value) : depth(value) { ++depth; }\n        ~IncludeDepthGuard() { --depth; }\n    } includeGuard(includeDepth);\n    Sect* Current = nullptr;"
+    ]
+  ],
+  "src/xrEngine/IGame_Level.cpp": [
+    [
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    IReader& fs = *LL_Stream;",
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    R_ASSERT2(LL_Stream, \"Missing level geometry stream: $level$/level\");\n    Msg(\"* World load: level index %u, stream bytes %zu\", dwNum, LL_Stream->length());\n    IReader& fs = *LL_Stream;"
+    ],
+    [
+      "    FS.r_close(LL_Stream);\n    bReady = true;",
+      "    FS.r_close(LL_Stream);\n    bReady = true;\n    Msg(\"* World load: level resources initialized (index %u)\", dwNum);"
+    ]
+  ],
+  "src/Layers/xrRenderGL/glTexture.cpp": [
+    [
+      "    size_t img_size = S->length();",
+      "    size_t img_size = S->length();\n    if (img_size < 128)\n    {\n        Msg(\"! Invalid DDS: truncated header: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    R_ASSERT2(!texture.empty(), fn);",
+      "    if (texture.empty())\n    {\n        Msg(\"! Texture decoder returned empty data: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    glGenTextures(1, &pTexture);",
+      "    glGenTextures(1, &pTexture);\n    if (!pTexture)\n    {\n        Msg(\"! Texture allocation failed: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ]
+  ],
+  "src/xrCore/Animation/SkeletonMotions.cpp": [
+    [
+      "        part_count = MP->r_u16();",
+      "        part_count = MP->r_u16();\n        R_ASSERT3(part_count <= MAX_PARTS, \"Too many motion partitions:\", N);"
+    ],
+    [
+      "            PART.bones.resize(MP->r_u16());",
+      "            const u16 bone_count = MP->r_u16();\n            R_ASSERT3(bone_count <= bones->size(), \"Invalid partition bone count:\", N);\n            PART.bones.resize(bone_count);"
+    ],
+    [
+      "                u16 m_idx = u16(MP->r_u32());",
+      "                const u32 m_idx = MP->r_u32();"
+    ],
+    [
+      "                VERIFY3(*b_it != BI_NONE, \"Can't find bone:\", buf);",
+      "                R_ASSERT3(*b_it != BI_NONE, \"Can't find bone:\", buf);\n                R_ASSERT3(m_idx < rm_bones.size(), \"Invalid motion bone index:\", N);"
+    ],
+    [
+      "    VERIFY(dwCNT < 0x3FFF);",
+      "    R_ASSERT2(dwCNT < 0x3FFF, \"Motion count exceeds MotionID capacity\");"
+    ],
+    [
+      "            VERIFY2(bone_id != BI_NONE, \"Invalid remap index.\");",
+      "            R_ASSERT2(bone_id != BI_NONE && bone_id < bones->size(), \"Invalid remap index.\");"
+    ]
+  ],
+  "src/xrScriptEngine/script_process.cpp": [
+    [
+      "    const u64 deadline = CPU::QPC() + (u64)(ps_script_budget_ms * CPU::qpc_freq / 1000.0);",
+      "    // Guard invalid console/config values before converting to an integer deadline.\n    const float budget = (ps_script_budget_ms >= 0.1f && ps_script_budget_ms <= 50.0f)\n        ? ps_script_budget_ms : 2.0f;\n    const u64 deadline = CPU::QPC() + (u64)(budget * CPU::qpc_freq / 1000.0);"
+    ]
+  ],
+  "src/xrUICore/XML/UIXmlInitBase.cpp": [
+    [
+      "#include \"pch.hpp\"",
+      "#include \"pch.hpp\"\n#include <cmath>"
+    ],
+    [
+      "    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;",
+      "    if (!std::isfinite(pos.x) || !std::isfinite(pos.y) ||\n        !std::isfinite(size.x) || !std::isfinite(size.y))\n    {\n        Msg(\"! Invalid UI geometry in %s: %s\", xml_doc.m_xml_file_name, path);\n        R_ASSERT2(!fatal, \"Invalid UI window geometry\");\n        return false;\n    }\n    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;"
     ]
   ]
 }
