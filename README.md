@@ -18,7 +18,7 @@ python tools/audit_compatibility.py "C:\Games\Wind of Time" --output audit.json
 python tools/prepare_mod.py "C:\Games\Wind of Time" "local-assets\cop"
 ```
 
-For an existing patched checkout at the locked revision, skip Fetch-Engine.ps1. Linux: bash scripts/build-android.sh. Debug APK: upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk.
+For an existing patched checkout at the locked revision, skip Fetch-Engine.ps1. Linux: bash scripts/build-android.sh. Versioned debug APK: `build/apk/WindOfTime-Mobile-0.6.0-arm64.apk` (version derived from Gradle output metadata and checked against the APK). The original Gradle output remains unchanged.
 
 Copy the prepared cop folder including the marker to /storage/emulated/0/WindOfTime-Mobile/ on a test device. Do not overwrite an existing installation. Retail overlays remain disabled until resource conflicts are reviewed. Native GLES is the default.
 

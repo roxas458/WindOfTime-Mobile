@@ -39,29 +39,37 @@ jobs:
       - name: Compile native Android candidate and verify ELF libraries
         run: bash scripts/build-android.sh
       - name: Save build verification report
+        id: package
         run: |
-          mkdir -p build
-          apk=upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk
-          python tools/verify_apk.py "$apk" --strict-16k > build/native-verification.json
-          sha256sum "$apk" > build/apk.sha256
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$apk" > build/signature.txt
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$apk" > build/package.txt
-          grep -F "package: name='org.windof.mobile' versionCode='11' versionName='0.6.0-dev'" build/package.txt
-          git rev-parse HEAD > build/source-revision.txt
-          git -C upstream/openxray-android rev-parse HEAD > build/engine-revision.txt
-          git -C upstream/openxray-android submodule status --recursive > build/submodules.txt
+          shopt -s nullglob
+          apks=(build/apk/WindOfTime-Mobile-*-arm64.apk)
+          test "${#apks[@]}" -eq 1
+          apk="${apks[0]}"
+          name="${apk##*/}"
+          version="${name#WindOfTime-Mobile-}"
+          version="${version%-arm64.apk}"
+          echo "path=$apk" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p build/validation
+          python tools/verify_apk.py "$apk" --strict-16k > build/validation/native-verification.json
+          sha256sum "$apk" > build/validation/apk.sha256
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$apk" > build/validation/signature.txt
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$apk" > build/validation/package.txt
+          git rev-parse HEAD > build/validation/source-revision.txt
+          git -C upstream/openxray-android rev-parse HEAD > build/validation/engine-revision.txt
+          git -C upstream/openxray-android submodule status --recursive > build/validation/submodules.txt
       - name: Upload verification report
         uses: actions/upload-artifact@v4
         with:
-          name: WindOfTime-0.6.0-validation
-          path: build/
+          name: WindOfTime-${{ steps.package.outputs.version }}-validation
+          path: build/validation/
           retention-days: 14
           if-no-files-found: error
       - name: Upload experimental APK (manual rights-reviewed run only)
         if: github.event_name == 'workflow_dispatch' && inputs.publish_test_apk
         uses: actions/upload-artifact@v4
         with:
-          name: WindOfTime-0.6.0-arm64-experimental
-          path: upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk
+          name: WindOfTime-Mobile-${{ steps.package.outputs.version }}-arm64-experimental
+          path: ${{ steps.package.outputs.path }}
           retention-days: 14
           if-no-files-found: error

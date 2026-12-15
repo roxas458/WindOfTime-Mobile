@@ -18,4 +18,8 @@ cd "$engine/android"
 bash ./gradlew :app:assembleDebug -POXR_GITHUB_TOKEN= -POXR_GITHUB_REPO=roxas458/WindOfTime-Mobile --no-daemon
 apk="$engine/android/app/build/outputs/apk/debug/app-debug.apk"
 python3 "$root/tools/verify_apk.py" "$apk" --strict-16k
-sha256sum "$apk"
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+test -n "$sdk"
+"$sdk/build-tools/34.0.0/apksigner" verify --verbose "$apk"
+named_apk="$(python3 "$root/tools/stage_apk.py" "$(dirname "$apk")" "$root/build/apk" --aapt "$sdk/build-tools/34.0.0/aapt")"
+sha256sum "$named_apk"

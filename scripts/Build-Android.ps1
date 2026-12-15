@@ -30,11 +30,9 @@ try {
         $aapt = Join-Path $env:ANDROID_HOME 'build-tools/34.0.0/aapt.exe'
         & $signer verify --verbose $_.FullName
         if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
-        $badging = & $aapt dump badging $_.FullName
-        if ($LASTEXITCODE -ne 0 -or -not ($badging -like "*package: name='org.windof.mobile' versionCode='11' versionName='0.6.0-dev'*")) {
-            throw 'Unexpected APK package or version.'
-        }
-        Write-Host $_.FullName
-        Get-FileHash $_.FullName -Algorithm SHA256
+        $namedApk = & python (Join-Path $root 'tools/stage_apk.py') $_.DirectoryName (Join-Path $root 'build/apk') --aapt $aapt
+        if ($LASTEXITCODE -ne 0) { throw 'APK staging failed.' }
+        Write-Host $namedApk
+        Get-FileHash $namedApk -Algorithm SHA256
     }
 } finally { Pop-Location }
