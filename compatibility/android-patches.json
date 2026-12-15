@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.5.0-dev\""
+      "versionName \"0.6.0-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 10"
+      "versionCode 11"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -115,6 +115,14 @@
     [
       "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);",
       "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);\n                    try {\n                        android.system.Os.unsetenv(\"SDL_VIDEO_EGL_DRIVER\");\n                        android.system.Os.unsetenv(\"SDL_VIDEO_GL_DRIVER\");\n                        android.system.Os.unsetenv(\"ANGLE_DEFAULT_PLATFORM\");\n                    } catch (Exception ignored) {}"
+    ],
+    [
+      "        new Thread(() -> {\n            try {\n                createGameDirectories();\n            } finally {\n                synchronized (mInitLock) {\n                    mGameDataReady = true;\n                }\n                runOnUiThread(this::completeGameInit);\n            }\n        }, \"GameDataInitThread\").start();",
+      "        new Thread(() -> {\n            boolean ready = false;\n            try {\n                ready = validateModProfile();\n            } catch (Exception e) {\n                AppLog.e(\"FileSystem\", \"Mod profile validation failed\", e);\n            }\n            final boolean success = ready;\n            synchronized (mInitLock) {\n                mGameDataReady = success;\n            }\n            runOnUiThread(() -> {\n                if (success) {\n                    completeGameInit();\n                } else if (!isFinishing() && !isDestroyed()) {\n                    hideLoadingOverlay();\n                    Toast.makeText(this, \"Mod profile missing or unreadable. Prepare Wind of Time resources first.\", Toast.LENGTH_LONG).show();\n                    finish();\n                }\n            });\n        }, \"GameDataInitThread\").start();"
+    ],
+    [
+      "    private void createGameDirectories() {",
+      "    // Do not install stock overlays or mark invalid data ready.\n    private boolean validateModProfile() {\n        Intent intent = getIntent();\n        String path = intent == null ? null : intent.getStringExtra(\"extra_game_path\");\n        if (path == null || path.trim().isEmpty()) return false;\n        File dir = new File(path.trim());\n        File marker = new File(dir, \".windof-time-profile\");\n        File fs = new File(dir, \"fsgame.ltx\");\n        boolean valid = dir.isDirectory() && marker.isFile() && marker.canRead()\n            && fs.isFile() && fs.canRead() && fs.length() > 0\n            && AppLog.collectDatabaseArchives(dir).length > 0;\n        AppLog.i(\"FileSystem\", \"Wind of Time read-only profile preflight: \" + valid);\n        return valid;\n    }\n\n    private void createGameDirectories() {"
     ]
   ],
   "cmake/XRay.Android.cmake": [
@@ -337,6 +345,22 @@
     [
       "    m_pMB_ErrDlgs[LoadingError]->SetText(Text);",
       "    if (m_pMB_ErrDlgs.size() > LoadingError && m_pMB_ErrDlgs[LoadingError])\n        m_pMB_ErrDlgs[LoadingError]->SetText(Text);"
+    ],
+    [
+      "        CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs[DownloadMPMap];",
+      "        CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs.size() > DownloadMPMap ? m_pMB_ErrDlgs[DownloadMPMap] : nullptr;"
+    ],
+    [
+      "    if (CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs[DownloadMPMap])",
+      "    if (CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs.size() > DownloadMPMap ? m_pMB_ErrDlgs[DownloadMPMap] : nullptr)"
+    ],
+    [
+      "void CMainMenu::Show_CTMS_Dialog()\n{\n    if (!m_pMB_ErrDlgs[ConnectToMasterServer])",
+      "void CMainMenu::Show_CTMS_Dialog()\n{\n    if (m_pMB_ErrDlgs.size() <= ConnectToMasterServer || !m_pMB_ErrDlgs[ConnectToMasterServer])"
+    ],
+    [
+      "void CMainMenu::Hide_CTMS_Dialog()\n{\n    if (!m_pMB_ErrDlgs[ConnectToMasterServer])",
+      "void CMainMenu::Hide_CTMS_Dialog()\n{\n    if (m_pMB_ErrDlgs.size() <= ConnectToMasterServer || !m_pMB_ErrDlgs[ConnectToMasterServer])"
     ]
   ],
   "src/xrGame/ui/UIPdaWnd.cpp": [

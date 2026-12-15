@@ -1,0 +1,358 @@
+{
+  "android/app/build.gradle": [
+    [
+      "applicationId \"org.openxray\"",
+      "applicationId \"org.windof.mobile\""
+    ],
+    [
+      "versionName \"1.6.02\"",
+      "versionName \"0.5.0-dev\""
+    ],
+    [
+      "versionCode 1",
+      "versionCode 10"
+    ],
+    [
+      "\"-DXRAY_USE_LUAJIT=ON\"",
+      "\"-DXRAY_USE_LUAJIT=ON\",\n                          \"-DXRAY_USE_GLES=ON\""
+    ]
+  ],
+  "android/app/src/main/res/values/strings.xml": [
+    [
+      ">OpenXRay</string>",
+      ">Wind of Time Mobile</string>"
+    ]
+  ],
+  "android/app/src/main/res/layout/activity_launcher.xml": [
+    [
+      "/sdcard/OpenXRay",
+      "/sdcard/WindOfTime-Mobile"
+    ],
+    [
+      "Call of Pripyat (-cop)",
+      "Wind of Time 1.3 (-cop)"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/LauncherActivity.java": [
+    [
+      "\"OpenXRay\").getAbsolutePath()",
+      "\"WindOfTime-Mobile\").getAbsolutePath()"
+    ],
+    [
+      "String mode = mPrefs.getString(\"game_mode\", \"soc\");\n        if (\"cs\".equals(mode)) mRadioCs.setChecked(true);\n        else if (\"cop\".equals(mode)) mRadioCop.setChecked(true);\n        else mRadioSoc.setChecked(true);",
+      "mRadioSoc.setVisibility(android.view.View.GONE);\n        mRadioCs.setVisibility(android.view.View.GONE);\n        mRadioCop.setChecked(true);"
+    ],
+    [
+      "File dir = new File(pathStr);\n        if (!pathStr.isEmpty() && !dir.exists()) {",
+      "File dir = new File(pathStr);\n        if (basePath.isEmpty() || !new File(dir, \".windof-time-profile\").isFile()\n                || !new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)\n                .setTitle(\"Wind of Time profile required\")\n                .setMessage(\"Prepare the mod with tools/prepare_mod.py and copy the resulting cop folder into the selected base directory.\")\n                .setPositiveButton(\"OK\", null).show();\n            return;\n        }\n        if (!pathStr.isEmpty() && !dir.exists()) {"
+    ],
+    [
+      "offerCrashReportIfPending();",
+      "// Wind of Time experimental build: external crash prompt disabled."
+    ],
+    [
+      "mBtnReportBug.setOnClickListener(v -> showBugTrackerDialog());",
+      "mBtnReportBug.setVisibility(View.GONE);"
+    ],
+    [
+      "new File(appLibDir, \"libEGL_angle.so\").exists()",
+      "new File(appLibDir, \"libEGL_angle.so\").isFile() && new File(appLibDir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "new File(dir, \"libEGL_angle.so\").exists()",
+      "new File(dir, \"libEGL_angle.so\").isFile() && new File(dir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "String finalArgs = argsBuilder.toString().trim();",
+      "if (!\"native\".equals(renderBackend) && !isAngleAvailable()) {\n            renderBackend = \"native\";\n            Toast.makeText(this, \"ANGLE unavailable; using native OpenGL ES\", Toast.LENGTH_LONG).show();\n        }\n        String finalArgs = argsBuilder.toString().trim();"
+    ],
+    [
+      "✓ ANGLE libraries detected in APK",
+      "ANGLE libraries detected; driver initialization not yet verified"
+    ],
+    [
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (dbFiles != null && dbFiles.length > 0) {",
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (!new File(dir, \".windof-time-profile\").isFile() || !new File(dir, \"fsgame.ltx\").isFile()) {\n            mTextPathStatus.setText(\"Wind of Time profile is not prepared\");\n            mTextPathStatus.setTextColor(ContextCompat.getColor(this, R.color.status_red));\n            return;\n        }\n        if (dbFiles != null && dbFiles.length > 0) {"
+    ],
+    [
+      "!new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)",
+      "!new File(dir, \"fsgame.ltx\").isFile() || AppLog.collectDatabaseArchives(dir).length == 0) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)"
+    ],
+    [
+      "mTextPathStatus.setText(\"✓ Found \" + dbFiles.length + \" game archives for \" + mode + \" in \" + dir.getAbsolutePath());",
+      "mTextPathStatus.setText(\"Wind of Time: \" + dbFiles.length + \" archive candidates found. Campaign compatibility not verified.\\n\" + dir.getAbsolutePath());"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
+    [
+      "String[] gamedataAssets = null;",
+      "// Dedicated mod profile: never install retail overlays over mod assets.\n            if (new File(dir, \".windof-time-profile\").isFile()) {\n                AppLog.i(\"FileSystem\", \"Wind of Time profile: preserving all mod files and filesystem configuration\");\n                return;\n            }\n            String[] gamedataAssets = null;"
+    ],
+    [
+      "mTouchOverlay.setOverlayAlpha(opacity);",
+      "mTouchOverlay.setOverlayAlpha(Float.isFinite(opacity) ? Math.max(0.2f, Math.min(1.0f, opacity)) : 0.6f);"
+    ],
+    [
+      "mTouchOverlay.setControlsScale(scale);",
+      "mTouchOverlay.setControlsScale(Float.isFinite(scale) ? Math.max(0.7f, Math.min(2.0f, scale)) : 1.0f);"
+    ],
+    [
+      "mTouchOverlay.setLookSensitivity(sens);",
+      "mTouchOverlay.setLookSensitivity(Float.isFinite(sens) ? Math.max(0.5f, Math.min(5.0f, sens)) : 1.0f);"
+    ],
+    [
+      "        super.onPause();",
+      "        if (mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onPause();"
+    ],
+    [
+      "        super.onWindowFocusChanged(hasFocus);",
+      "        if (!hasFocus && mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onWindowFocusChanged(hasFocus);"
+    ],
+    [
+      "    private void checkAndRequestPermissions() {",
+      "    @Override\n    public void onTrimMemory(int level) {\n        super.onTrimMemory(level);\n        AppLog.i(\"Memory\", \"Android trim-memory level=\" + level);\n    }\n\n    private void checkAndRequestPermissions() {"
+    ],
+    [
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);",
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);\n                    try {\n                        android.system.Os.unsetenv(\"SDL_VIDEO_EGL_DRIVER\");\n                        android.system.Os.unsetenv(\"SDL_VIDEO_GL_DRIVER\");\n                        android.system.Os.unsetenv(\"ANGLE_DEFAULT_PLATFORM\");\n                    } catch (Exception ignored) {}"
+    ]
+  ],
+  "cmake/XRay.Android.cmake": [
+    [
+      "set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)",
+      "if (CMAKE_HOST_WIN32)\n    set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)\nelse()\n    set(FETCHCONTENT_BASE_DIR \"${CMAKE_BINARY_DIR}/_deps\" CACHE PATH \"Native dependency workspace\" FORCE)\nendif()"
+    ],
+    [
+      "# Include directories needed across engine modules on Android",
+      "# Android ARM64 also needs aligned ELF segments in fetched shared libraries.\nif (ANDROID_ABI STREQUAL \"arm64-v8a\")\n    foreach(_wot_dependency IN ITEMS SDL2 ogg OpenAL vorbis vorbisenc vorbisfile)\n        if (TARGET ${_wot_dependency})\n            target_link_options(${_wot_dependency} PRIVATE \"-Wl,-z,max-page-size=16384\")\n        endif()\n    endforeach()\nendif()\n\n# Include directories needed across engine modules on Android"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/AppLog.java": [
+    [
+      "name.toLowerCase(Locale.US).matches(\".*\\\\.db\\\\d*$\")",
+      "new File(d, name).isFile() && new File(d, name).length() > 0 && name.toLowerCase(Locale.US).matches(\".*\\\\.(db|xdb)[0-9a-z]*$\")"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/TouchOverlayView.java": [
+    [
+      "    private void updateJoystick(float x, float y) {",
+      "    public void releaseAllInputs() {\n        mJoyPointerId = -1;\n        mJoyActive = false;\n        mJoyThumbX = mJoyBaseX;\n        mJoyThumbY = mJoyBaseY;\n        resetJoystickKeys();\n        mLookPointerId = -1;\n        for (TouchButton btn : mButtons) {\n            if (btn.isPressed) {\n                btn.isPressed = false;\n                sendButtonEvent(btn, false);\n            }\n            btn.pointerId = -1;\n        }\n        invalidate();\n    }\n\n    private void updateJoystick(float x, float y) {"
+    ]
+  ],
+  "src/xrCore/LocatorAPI.cpp": [
+    [
+      "    ::lseek(fd, 0L, SEEK_SET);\n\n    while (true)",
+      "    if (::lseek(fd, 0L, SEEK_SET) == -1)\n        return nullptr;\n\n    while (true)"
+    ],
+    [
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte != 4)\n            return nullptr;"
+    ],
+    [
+      "        read_byte = _read(fd, &tempSize, 4);\n        dwSize = tempSize;\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &tempSize, 4);\n        if (read_byte != 4)\n            return nullptr;\n        dwSize = tempSize;\n        const auto offset = ::lseek(fd, 0, SEEK_CUR);\n        if (offset < 0 || static_cast<size_t>(offset) > archiveSize ||\n            dwSize > archiveSize - static_cast<size_t>(offset))\n        {\n            Msg(\"[error] Invalid archive chunk bounds: %s\", archiveName);\n            return nullptr;\n        }"
+    ],
+    [
+      "            read_byte = _read(fd, src_data, dwSize);\n\n            VERIFY(static_cast<size_t>(read_byte) == dwSize);",
+      "            read_byte = _read(fd, src_data, dwSize);\n            if (read_byte < 0 || static_cast<size_t>(read_byte) != dwSize)\n            {\n                xr_free(src_data);\n                return nullptr;\n            }"
+    ],
+    [
+      "    size = reader.r_u16();\n    size_real = reader.r_u32();",
+      "    R_ASSERT2(reader.elapsed() >= 2, \"Truncated archive directory entry\");\n    size = reader.r_u16();\n    R_ASSERT2(size >= ELEMENTS_SIZE && reader.elapsed() >= size,\n        \"Invalid archive directory entry size\");\n    size_real = reader.r_u32();"
+    ],
+    [
+      "    VERIFY(name_length < sizeof(name));",
+      "    R_ASSERT2(name_length < sizeof(name), \"Archive filename exceeds directory entry capacity\");"
+    ],
+    [
+      "        archive_file_header header{ *hdr };\n\n        string_path full;",
+      "        archive_file_header header{ *hdr };\n        R_ASSERT2(static_cast<size_t>(header.ptr) <= A.size &&\n            static_cast<size_t>(header.size_compr) <= A.size - static_cast<size_t>(header.ptr),\n            \"Archive file entry exceeds archive bounds\");\n\n        string_path full;"
+    ]
+  ],
+  "src/xrScriptEngine/script_engine.cpp": [
+    [
+      "    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))",
+      "    // UTF-8 BOM is not part of Lua source syntax.\n    if (tSize >= 3 && static_cast<unsigned char>(caBuffer[0]) == 0xEF &&\n        static_cast<unsigned char>(caBuffer[1]) == 0xBB &&\n        static_cast<unsigned char>(caBuffer[2]) == 0xBF)\n    {\n        caBuffer += 3;\n        tSize -= 3;\n    }\n    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))"
+    ],
+    [
+      "        const size_t total_size = str_len + tSize;\n        if (total_size >= scriptBufferSize)\n        {\n            scriptBufferSize = total_size;\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, scriptBufferSize);\n        }\n        xr_strcpy(scriptBuffer, total_size, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, tSize + str_len, caScriptName);",
+      "        if (tSize > static_cast<size_t>(-1) - str_len - 1)\n        {\n            script_log(LuaMessageType::Error, \"Script buffer size overflow: %s\", caScriptName);\n            return false;\n        }\n        const size_t total_size = str_len + tSize;\n        const size_t required = total_size + 1;\n        if (required > scriptBufferSize)\n        {\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, required);\n            scriptBufferSize = required;\n        }\n        xr_strcpy(scriptBuffer, required, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        scriptBuffer[total_size] = 0;\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, total_size, caScriptName);"
+    ]
+  ],
+  "src/xrCore/xr_ini.cpp": [
+    [
+      "    R_ASSERT(F);\n    Sect* Current = nullptr;",
+      "    R_ASSERT(F);\n    // Prevent cyclic or excessive include nesting from exhausting the stack.\n    static thread_local unsigned includeDepth = 0;\n    R_ASSERT2(includeDepth < 128, \"LTX include depth exceeded; possible cyclic include\");\n    struct IncludeDepthGuard\n    {\n        unsigned& depth;\n        explicit IncludeDepthGuard(unsigned& value) : depth(value) { ++depth; }\n        ~IncludeDepthGuard() { --depth; }\n    } includeGuard(includeDepth);\n    Sect* Current = nullptr;"
+    ]
+  ],
+  "src/xrEngine/IGame_Level.cpp": [
+    [
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    IReader& fs = *LL_Stream;",
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    R_ASSERT2(LL_Stream, \"Missing level geometry stream: $level$/level\");\n    Msg(\"* World load: level index %u, stream bytes %zu\", dwNum, LL_Stream->length());\n    IReader& fs = *LL_Stream;"
+    ],
+    [
+      "    FS.r_close(LL_Stream);\n    bReady = true;",
+      "    FS.r_close(LL_Stream);\n    bReady = true;\n    Msg(\"* World load: level resources initialized (index %u)\", dwNum);"
+    ],
+    [
+      "    // Render-level unload\n    GEnv.Render->level_Unload();",
+      "    // Render-level unload\n    Msg(\"* World unload: releasing level render resources\");\n    GEnv.Render->level_Unload();"
+    ],
+    [
+      "    Objects.Unload();\n    IR_Release();",
+      "    Objects.Unload();\n    IR_Release();\n    Msg(\"* World unload: object and input cleanup completed\");"
+    ],
+    [
+      "    hdrLEVEL H;\n    fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));",
+      "    hdrLEVEL H{};\n    const bool headerLoaded = fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));\n    R_ASSERT2(headerLoaded, \"Missing level header chunk\");"
+    ]
+  ],
+  "src/Layers/xrRenderGL/glTexture.cpp": [
+    [
+      "    size_t img_size = S->length();",
+      "    size_t img_size = S->length();\n    if (img_size < 128)\n    {\n        Msg(\"! Invalid DDS: truncated header: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    R_ASSERT2(!texture.empty(), fn);",
+      "    if (texture.empty())\n    {\n        Msg(\"! Texture decoder returned empty data: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    glGenTextures(1, &pTexture);",
+      "    glGenTextures(1, &pTexture);\n    if (!pTexture)\n    {\n        Msg(\"! Texture allocation failed: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    u32 mip_cnt = u32(-1); // XXX: write to it when reading with GLI!",
+      "    // All mip levels are uploaded below; estimate memory from decoded payload."
+    ],
+    [
+      "    int img_loaded_lod = is_target_cube(texture.target()) ? 0 : get_texture_load_lod(fn);\n    ret_msize = calc_texture_size(img_loaded_lod, mip_cnt, img_size);",
+      "    const size_t uploaded_bytes = texture.size();\n    ret_msize = static_cast<u32>(uploaded_bytes > 0xffffffffu ? 0xffffffffu : uploaded_bytes);"
+    ],
+    [
+      "int get_texture_load_lod(LPCSTR fn)\n{\n    CInifile::Sect& sect = pSettings->r_section(\"reduce_lod_texture_list\");\n\n    for (const auto& item : sect.Data)\n    {\n        if (strstr(fn, item.first.c_str()))\n        {\n            if (psTextureLOD < 1)\n                return 0;\n            if (psTextureLOD < 3)\n                return 1;\n            return 2;\n        }\n    }\n\n    if (psTextureLOD < 2)\n        return 0;\n    if (psTextureLOD < 4)\n        return 1;\n    return 2;\n}\n\nu32 calc_texture_size(int lod, u32 mip_cnt, size_t orig_size)\n{\n    if (1 == mip_cnt)\n        return orig_size;\n\n    int _lod = lod;\n    float res = float(orig_size);\n\n    while (_lod > 0)\n    {\n        --_lod;\n        res -= res / 1.333f;\n    }\n    return iFloor(res);\n}\n\n",
+      ""
+    ],
+    [
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
+    ],
+    [
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
+    ]
+  ],
+  "src/xrCore/Animation/SkeletonMotions.cpp": [
+    [
+      "        part_count = MP->r_u16();",
+      "        part_count = MP->r_u16();\n        R_ASSERT3(part_count <= MAX_PARTS, \"Too many motion partitions:\", N);"
+    ],
+    [
+      "            PART.bones.resize(MP->r_u16());",
+      "            const u16 bone_count = MP->r_u16();\n            R_ASSERT3(bone_count <= bones->size(), \"Invalid partition bone count:\", N);\n            PART.bones.resize(bone_count);"
+    ],
+    [
+      "                u16 m_idx = u16(MP->r_u32());",
+      "                const u32 m_idx = MP->r_u32();"
+    ],
+    [
+      "                VERIFY3(*b_it != BI_NONE, \"Can't find bone:\", buf);",
+      "                R_ASSERT3(*b_it != BI_NONE, \"Can't find bone:\", buf);\n                R_ASSERT3(m_idx < rm_bones.size(), \"Invalid motion bone index:\", N);"
+    ],
+    [
+      "    VERIFY(dwCNT < 0x3FFF);",
+      "    R_ASSERT2(dwCNT < 0x3FFF, \"Motion count exceeds MotionID capacity\");"
+    ],
+    [
+      "            VERIFY2(bone_id != BI_NONE, \"Invalid remap index.\");",
+      "            R_ASSERT2(bone_id != BI_NONE && bone_id < bones->size(), \"Invalid remap index.\");"
+    ],
+    [
+      "    MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));",
+      "    const bool motionCountLoaded = MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));\n    R_ASSERT3(motionCountLoaded, \"Missing motion count chunk:\", N);"
+    ]
+  ],
+  "src/xrScriptEngine/script_process.cpp": [
+    [
+      "    const u64 deadline = CPU::QPC() + (u64)(ps_script_budget_ms * CPU::qpc_freq / 1000.0);",
+      "    // Guard invalid console/config values before converting to an integer deadline.\n    const float budget = (ps_script_budget_ms >= 0.1f && ps_script_budget_ms <= 50.0f)\n        ? ps_script_budget_ms : 2.0f;\n    const u64 deadline = CPU::QPC() + (u64)(budget * CPU::qpc_freq / 1000.0);"
+    ]
+  ],
+  "src/xrUICore/XML/UIXmlInitBase.cpp": [
+    [
+      "#include \"pch.hpp\"",
+      "#include \"pch.hpp\"\n#include <cmath>"
+    ],
+    [
+      "    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;",
+      "    if (!std::isfinite(pos.x) || !std::isfinite(pos.y) ||\n        !std::isfinite(size.x) || !std::isfinite(size.y))\n    {\n        Msg(\"! Invalid UI geometry in %s: %s\", xml_doc.m_xml_file_name, path);\n        R_ASSERT2(!fatal, \"Invalid UI window geometry\");\n        return false;\n    }\n    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;"
+    ]
+  ],
+  "src/xrUICore/ui_base.cpp": [
+    [
+      "    m_scale_.set(float(Device.dwWidth) / UI_BASE_WIDTH, float(Device.dwHeight) / UI_BASE_HEIGHT);\n\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth), float(Device.dwHeight)));",
+      "    // Surface recreation can temporarily expose an empty drawable.\n    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    m_pp_scale_.set(float(Device.dwWidth) / float(UI_BASE_WIDTH),\n        float(Device.dwHeight) / float(UI_BASE_HEIGHT));\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth),\n        float(Device.dwHeight)));",
+      "    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_pp_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    g_current_font_scale.set(float(Device.dwWidth) / float(Device.dwWidth),\n        float(Device.dwHeight) / float(Device.dwHeight));",
+      "    g_current_font_scale.set(1.0f, 1.0f);"
+    ],
+    [
+      "    return (Device.dwWidth) / float(Device.dwHeight) > (UI_BASE_WIDTH / UI_BASE_HEIGHT + 0.01f);",
+      "    return Device.dwWidth != 0 && Device.dwHeight != 0 &&\n        float(Device.dwWidth) / float(Device.dwHeight) > (float(UI_BASE_WIDTH) / UI_BASE_HEIGHT + 0.01f);"
+    ],
+    [
+      "    float res = (h / w) / (UI_BASE_HEIGHT / UI_BASE_WIDTH);",
+      "    if (w <= 0.0f || h <= 0.0f)\n        return 1.0f;\n    float res = (h / w) / (float(UI_BASE_HEIGHT) / UI_BASE_WIDTH);"
+    ],
+    [
+      "            xr_sprintf(str, \"%s_16\", fn);",
+      "            xr_sprintf(str, \"%s_16.xml\", fn);"
+    ]
+  ],
+  "src/xrGame/MainMenu.cpp": [
+    [
+      "            m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);",
+      "            if (m_startDialog)\n                m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);\n            else\n                Msg(\"! Main menu reload did not create a dialog\");"
+    ],
+    [
+      "                m_pMB_ErrDlgs.pop_back();\n                xr_delete(msgBox);",
+      "                // Preserve enum-to-template indices when a mod omits a dialog.\n                m_pMB_ErrDlgs.back() = nullptr;\n                xr_delete(msgBox);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);",
+      "    if (static_cast<size_t>(m_NeedErrDialog) < m_pMB_ErrDlgs.size() && m_pMB_ErrDlgs[m_NeedErrDialog])\n        m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);\n    else\n        Msg(\"! Main menu error dialog is unavailable\");"
+    ],
+    [
+      "        m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);",
+      "        if (m_pMB_ErrDlgs.size() > NoNewPatch && m_pMB_ErrDlgs[NoNewPatch])\n            m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());",
+      "    if (m_pMB_ErrDlgs.size() > SessionTerminate && m_pMB_ErrDlgs[SessionTerminate])\n        m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());"
+    ],
+    [
+      "    m_pMB_ErrDlgs[LoadingError]->SetText(Text);",
+      "    if (m_pMB_ErrDlgs.size() > LoadingError && m_pMB_ErrDlgs[LoadingError])\n        m_pMB_ErrDlgs[LoadingError]->SetText(Text);"
+    ]
+  ],
+  "src/xrGame/ui/UIPdaWnd.cpp": [
+    [
+      "    const auto& buttons = *pTab->GetButtonsVector();\n\n    Fvector2 pos;",
+      "    const auto& buttons = *pTab->GetButtonsVector();\n    if (buttons.empty())\n        return;\n\n    Fvector2 pos;"
+    ],
+    [
+      "        CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);",
+      "        if (CurrentGameUI() && CurrentGameUI()->UIMainIngameWnd)\n            CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);"
+    ]
+  ],
+  "src/xrGame/UIDialogHolder.cpp": [
+    [
+      "            if ((*it).enabled && (*it).wnd->IsEnabled())",
+      "            if ((*it).enabled && (*it).wnd && (*it).wnd != wnd && (*it).wnd->IsEnabled())"
+    ]
+  ]
+}
