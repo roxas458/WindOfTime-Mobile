@@ -1,0 +1,7 @@
+/upstream/
+/local-assets/
+/build/
+/*.apk
+*.jks
+*.keystore
+local.properties

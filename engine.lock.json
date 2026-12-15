@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Eternal-Entropia/openxray-android.git",
+  "revision": "1b84cfbc5efa3e9af942164e5a3c2dde43b77f51",
+  "abi": "arm64-v8a",
+  "compileSdk": 34,
+  "minSdk": 24,
+  "ndk": "27.0.12077973",
+  "cmake": "3.22.1",
+  "jdk": 17
+}
