@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.4-dev\""
+      "versionName \"0.4.5-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 8"
+      "versionCode 9"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -193,6 +193,14 @@
     [
       "    FS.r_close(LL_Stream);\n    bReady = true;",
       "    FS.r_close(LL_Stream);\n    bReady = true;\n    Msg(\"* World load: level resources initialized (index %u)\", dwNum);"
+    ],
+    [
+      "    // Render-level unload\n    GEnv.Render->level_Unload();",
+      "    // Render-level unload\n    Msg(\"* World unload: releasing level render resources\");\n    GEnv.Render->level_Unload();"
+    ],
+    [
+      "    Objects.Unload();\n    IR_Release();",
+      "    Objects.Unload();\n    IR_Release();\n    Msg(\"* World unload: object and input cleanup completed\");"
     ]
   ],
   "src/Layers/xrRenderGL/glTexture.cpp": [
@@ -207,6 +215,14 @@
     [
       "    glGenTextures(1, &pTexture);",
       "    glGenTextures(1, &pTexture);\n    if (!pTexture)\n    {\n        Msg(\"! Texture allocation failed: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    u32 mip_cnt = u32(-1); // XXX: write to it when reading with GLI!",
+      "    // All mip levels are uploaded below; estimate memory from decoded payload."
+    ],
+    [
+      "    int img_loaded_lod = is_target_cube(texture.target()) ? 0 : get_texture_load_lod(fn);\n    ret_msize = calc_texture_size(img_loaded_lod, mip_cnt, img_size);",
+      "    const size_t uploaded_bytes = texture.size();\n    ret_msize = static_cast<u32>(uploaded_bytes > 0xffffffffu ? 0xffffffffu : uploaded_bytes);"
     ]
   ],
   "src/xrCore/Animation/SkeletonMotions.cpp": [
@@ -249,6 +265,54 @@
     [
       "    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;",
       "    if (!std::isfinite(pos.x) || !std::isfinite(pos.y) ||\n        !std::isfinite(size.x) || !std::isfinite(size.y))\n    {\n        Msg(\"! Invalid UI geometry in %s: %s\", xml_doc.m_xml_file_name, path);\n        R_ASSERT2(!fatal, \"Invalid UI window geometry\");\n        return false;\n    }\n    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;"
+    ]
+  ],
+  "src/xrUICore/ui_base.cpp": [
+    [
+      "    m_scale_.set(float(Device.dwWidth) / UI_BASE_WIDTH, float(Device.dwHeight) / UI_BASE_HEIGHT);\n\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth), float(Device.dwHeight)));",
+      "    // Surface recreation can temporarily expose an empty drawable.\n    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    m_pp_scale_.set(float(Device.dwWidth) / float(UI_BASE_WIDTH),\n        float(Device.dwHeight) / float(UI_BASE_HEIGHT));\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth),\n        float(Device.dwHeight)));",
+      "    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_pp_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    g_current_font_scale.set(float(Device.dwWidth) / float(Device.dwWidth),\n        float(Device.dwHeight) / float(Device.dwHeight));",
+      "    g_current_font_scale.set(1.0f, 1.0f);"
+    ],
+    [
+      "    return (Device.dwWidth) / float(Device.dwHeight) > (UI_BASE_WIDTH / UI_BASE_HEIGHT + 0.01f);",
+      "    return Device.dwWidth != 0 && Device.dwHeight != 0 &&\n        float(Device.dwWidth) / float(Device.dwHeight) > (float(UI_BASE_WIDTH) / UI_BASE_HEIGHT + 0.01f);"
+    ],
+    [
+      "    float res = (h / w) / (UI_BASE_HEIGHT / UI_BASE_WIDTH);",
+      "    if (w <= 0.0f || h <= 0.0f)\n        return 1.0f;\n    float res = (h / w) / (float(UI_BASE_HEIGHT) / UI_BASE_WIDTH);"
+    ],
+    [
+      "            xr_sprintf(str, \"%s_16\", fn);",
+      "            xr_sprintf(str, \"%s_16.xml\", fn);"
+    ]
+  ],
+  "src/xrGame/MainMenu.cpp": [
+    [
+      "            m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);",
+      "            if (m_startDialog)\n                m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);\n            else\n                Msg(\"! Main menu reload did not create a dialog\");"
+    ]
+  ],
+  "src/xrGame/ui/UIPdaWnd.cpp": [
+    [
+      "    const auto& buttons = *pTab->GetButtonsVector();\n\n    Fvector2 pos;",
+      "    const auto& buttons = *pTab->GetButtonsVector();\n    if (buttons.empty())\n        return;\n\n    Fvector2 pos;"
+    ],
+    [
+      "        CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);",
+      "        if (CurrentGameUI() && CurrentGameUI()->UIMainIngameWnd)\n            CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);"
+    ]
+  ],
+  "src/xrGame/UIDialogHolder.cpp": [
+    [
+      "            if ((*it).enabled && (*it).wnd->IsEnabled())",
+      "            if ((*it).enabled && (*it).wnd && (*it).wnd != wnd && (*it).wnd->IsEnabled())"
     ]
   ]
 }
