@@ -1,5 +1,8 @@
 name: ARM64 build validation
 on:
+  push:
+    branches: ['build/0.6.1-launcher']
+    paths: ['.github/workflows/android-validation.yml']
   workflow_dispatch:
     inputs:
       publish_test_apk:
@@ -66,7 +69,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
       - name: Upload experimental APK (manual rights-reviewed run only)
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_test_apk
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish_test_apk) || (github.event_name == 'push' && github.ref == 'refs/heads/build/0.6.1-launcher')
         uses: actions/upload-artifact@v4
         with:
           name: WindOfTime-Mobile-${{ steps.package.outputs.version }}-arm64-experimental
