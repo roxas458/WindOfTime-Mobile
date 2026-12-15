@@ -29,7 +29,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Setup Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - name: Install Android SDK components
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
+          sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+          test -d "$ANDROID_HOME/ndk/27.0.12077973"
+          test -d "$ANDROID_HOME/cmake/3.22.1"
       - name: Compile native Android candidate and verify ELF libraries
         run: bash scripts/build-android.sh
