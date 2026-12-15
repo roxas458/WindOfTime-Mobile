@@ -16,6 +16,7 @@ def main():
     if actual != lock["revision"]:
         raise SystemExit("Engine HEAD does not match lock file")
     changes = json.loads((ROOT / "compatibility/android-patches.json").read_text())
+    previous = json.loads((ROOT / "compatibility/android-patches-0.2.json").read_text())
     pending = []
     for relative, pairs in changes.items():
         path = args.engine / relative
@@ -28,7 +29,12 @@ def main():
             patched = patched.replace(old, new, 1)
         if current == patched:
             continue
-        if current != original:
+        prior = original
+        for old, new in previous.get(relative, []):
+            if prior.count(old) != 1:
+                raise SystemExit(f"Ambiguous previous source anchor: {relative}")
+            prior = prior.replace(old, new, 1)
+        if current not in (original, prior):
             raise SystemExit(f"Unrecognized local modifications: {relative}")
         pending.append((path, patched))
     if not args.check:

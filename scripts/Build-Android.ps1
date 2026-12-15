@@ -18,5 +18,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Gradle failed with exit code $LASTEXITCODE" }
     $apks = @(Get-ChildItem (Join-Path $android 'app/build/outputs/apk/debug') -Filter '*.apk' -File -ErrorAction Stop)
     if (-not $apks) { throw 'No debug APK was produced.' }
-    $apks | ForEach-Object { Write-Host $_.FullName; Get-FileHash $_.FullName -Algorithm SHA256 }
+    $apks | ForEach-Object {
+        & python (Join-Path $root 'tools/verify_apk.py') $_.FullName
+        if ($LASTEXITCODE -ne 0) { throw 'APK native verification failed.' }
+        Write-Host $_.FullName
+        Get-FileHash $_.FullName -Algorithm SHA256
+    }
 } finally { Pop-Location }
