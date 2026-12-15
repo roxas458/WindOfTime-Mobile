@@ -17,12 +17,13 @@ def main():
         raise SystemExit("Engine HEAD does not match lock file")
     changes = json.loads((ROOT / "compatibility/android-patches.json").read_text())
     previous = json.loads((ROOT / "compatibility/android-patches-0.2.json").read_text())
+    previous3 = json.loads((ROOT / "compatibility/android-patches-0.3.json").read_text())
     dependency = json.loads((ROOT / "compatibility/gamespy-android.json").read_text())
     sub = args.engine / dependency["path"]
     subhead = subprocess.check_output(["git", "-C", str(sub), "rev-parse", "HEAD"], text=True).strip()
     if subhead != dependency["revision"]:
         raise SystemExit("GameSpy HEAD does not match pinned revision")
-    entries = [(args.engine, actual, relative, pairs, previous.get(relative, []))
+    entries = [(args.engine, actual, relative, pairs, [previous.get(relative, []), previous3.get(relative, [])])
                for relative, pairs in changes.items()]
     entries.extend((sub, subhead, relative, pairs, [])
                    for relative, pairs in dependency["patches"].items())
@@ -38,12 +39,15 @@ def main():
             patched = patched.replace(old, new, 1)
         if current == patched:
             continue
-        prior = original
-        for old, new in prior_pairs:
-            if prior.count(old) != 1:
-                raise SystemExit(f"Ambiguous previous source anchor: {relative}")
-            prior = prior.replace(old, new, 1)
-        if current not in (original, prior):
+        known = [original]
+        for prior_delta in prior_pairs:
+            prior = original
+            for old, new in prior_delta:
+                if prior.count(old) != 1:
+                    raise SystemExit(f"Ambiguous previous source anchor: {relative}")
+                prior = prior.replace(old, new, 1)
+            known.append(prior)
+        if current not in known:
             raise SystemExit(f"Unrecognized local modifications: {relative}")
         pending.append((path, patched))
     if not args.check:

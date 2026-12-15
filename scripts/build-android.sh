@@ -17,5 +17,5 @@ python3 tools/apply_android_profile.py
 cd "$engine/android"
 bash ./gradlew :app:assembleDebug -POXR_GITHUB_TOKEN= -POXR_GITHUB_REPO=roxas458/WindOfTime-Mobile --no-daemon
 apk="$engine/android/app/build/outputs/apk/debug/app-debug.apk"
-python3 "$root/tools/verify_apk.py" "$apk"
+python3 "$root/tools/verify_apk.py" "$apk" --strict-16k
 sha256sum "$apk"

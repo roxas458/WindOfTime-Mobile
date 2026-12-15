@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.3.0-dev\""
+      "versionName \"0.4.0-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 3"
+      "versionCode 4"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -69,6 +69,14 @@
     [
       "✓ ANGLE libraries detected in APK",
       "ANGLE libraries detected; driver initialization not yet verified"
+    ],
+    [
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (dbFiles != null && dbFiles.length > 0) {",
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (!new File(dir, \".windof-time-profile\").isFile() || !new File(dir, \"fsgame.ltx\").isFile()) {\n            mTextPathStatus.setText(\"Wind of Time profile is not prepared\");\n            mTextPathStatus.setTextColor(ContextCompat.getColor(this, R.color.status_red));\n            return;\n        }\n        if (dbFiles != null && dbFiles.length > 0) {"
+    ],
+    [
+      "!new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)",
+      "!new File(dir, \"fsgame.ltx\").isFile() || AppLog.collectDatabaseArchives(dir).length == 0) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)"
     ]
   ],
   "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
@@ -87,6 +95,44 @@
     [
       "mTouchOverlay.setLookSensitivity(sens);",
       "mTouchOverlay.setLookSensitivity(Float.isFinite(sens) ? Math.max(0.5f, Math.min(5.0f, sens)) : 1.0f);"
+    ],
+    [
+      "        super.onPause();",
+      "        if (mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onPause();"
+    ],
+    [
+      "        super.onWindowFocusChanged(hasFocus);",
+      "        if (!hasFocus && mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onWindowFocusChanged(hasFocus);"
+    ],
+    [
+      "    private void checkAndRequestPermissions() {",
+      "    @Override\n    public void onTrimMemory(int level) {\n        super.onTrimMemory(level);\n        AppLog.i(\"Memory\", \"Android trim-memory level=\" + level);\n    }\n\n    private void checkAndRequestPermissions() {"
+    ],
+    [
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);",
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);\n                    try {\n                        android.system.Os.unsetenv(\"SDL_VIDEO_EGL_DRIVER\");\n                        android.system.Os.unsetenv(\"SDL_VIDEO_GL_DRIVER\");\n                        android.system.Os.unsetenv(\"ANGLE_DEFAULT_PLATFORM\");\n                    } catch (Exception ignored) {}"
+    ]
+  ],
+  "cmake/XRay.Android.cmake": [
+    [
+      "set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)",
+      "if (CMAKE_HOST_WIN32)\n    set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)\nelse()\n    set(FETCHCONTENT_BASE_DIR \"${CMAKE_BINARY_DIR}/_deps\" CACHE PATH \"Native dependency workspace\" FORCE)\nendif()"
+    ],
+    [
+      "# Include directories needed across engine modules on Android",
+      "# Android ARM64 also needs aligned ELF segments in fetched shared libraries.\nif (ANDROID_ABI STREQUAL \"arm64-v8a\")\n    foreach(_wot_dependency IN ITEMS SDL2 ogg OpenAL vorbis vorbisenc vorbisfile)\n        if (TARGET ${_wot_dependency})\n            target_link_options(${_wot_dependency} PRIVATE \"-Wl,-z,max-page-size=16384\")\n        endif()\n    endforeach()\nendif()\n\n# Include directories needed across engine modules on Android"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/AppLog.java": [
+    [
+      "name.toLowerCase(Locale.US).matches(\".*\\\\.db\\\\d*$\")",
+      "new File(d, name).isFile() && new File(d, name).length() > 0 && name.toLowerCase(Locale.US).matches(\".*\\\\.(db|xdb)[0-9a-z]*$\")"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/TouchOverlayView.java": [
+    [
+      "    private void updateJoystick(float x, float y) {",
+      "    public void releaseAllInputs() {\n        mJoyPointerId = -1;\n        mJoyActive = false;\n        mJoyThumbX = mJoyBaseX;\n        mJoyThumbY = mJoyBaseY;\n        resetJoystickKeys();\n        mLookPointerId = -1;\n        for (TouchButton btn : mButtons) {\n            if (btn.isPressed) {\n                btn.isPressed = false;\n                sendButtonEvent(btn, false);\n            }\n            btn.pointerId = -1;\n        }\n        invalidate();\n    }\n\n    private void updateJoystick(float x, float y) {"
     ]
   ]
 }

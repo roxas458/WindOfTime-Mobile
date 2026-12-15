@@ -2,10 +2,9 @@
 
 Unofficial native Android adaptation of S.T.A.L.K.E.R.: Wind of Time 1.3. Maintained by roxas458.
 
-**0.3.0-dev** — GLES/ANGLE configuration, safer touch settings, resource compatibility audit and ARM64 APK checks. Experimental; no validated campaign boot.
+**0.4.0-dev** — runtime validation candidate. Previous 0.3 build succeeded with 27 ARM64 libraries; 0.4 compilation and real campaign boot require validation.
 
-## Local build (Windows)
-
+## Build locally (Windows)
 Git, Python 3.10+, JDK 17, Android SDK 34, NDK 27.0.12077973, CMake 3.22.1. Configure JAVA_HOME and ANDROID_HOME.
 
 ```powershell
@@ -16,8 +15,10 @@ python tools/audit_compatibility.py "C:\Games\Wind of Time" --output audit.json
 python tools/prepare_mod.py "C:\Games\Wind of Time" "local-assets\cop"
 ```
 
-If upgrading an already patched 0.2 checkout at the locked revision, skip Fetch-Engine.ps1: the patch tool accepts the prior known delta. For Linux with the same SDK components, run bash scripts/build-android.sh.
+For an existing patched checkout at the locked revision, skip Fetch-Engine.ps1. Linux: bash scripts/build-android.sh. Debug APK output: upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk.
 
-Copy the prepared cop folder including the marker to /storage/emulated/0/WindOfTime-Mobile/ on a test device. Do not copy into an existing installation. Mobile overlay installation is disabled until archive and mod script conflicts are reviewed. Keep native GLES as the default; ANGLE needs compatible libraries and driver support.
+Copy the prepared cop folder including the marker to /storage/emulated/0/WindOfTime-Mobile/ on a test device. Do not overwrite an existing installation. Mobile overlay installation remains disabled until resource conflicts are reviewed. Native GLES is the default.
 
-See [0.3.0 status](docs/0.3.0.md), [credits](AUTHORS.md), [notices](THIRD_PARTY_NOTICES.md). Original assets are user-supplied; upstream source redistribution is subject to license review.
+CI reports APK alignment and signature verification. Public APK artifact upload is opt-in via manual workflow dispatch only after redistribution rights have been reviewed.
+
+See [0.4.0 status and validation](docs/0.4.0.md), [credits](AUTHORS.md), [notices](THIRD_PARTY_NOTICES.md). Original assets are user-supplied; upstream source redistribution is subject to license review.

@@ -10,6 +10,11 @@ on:
       - 'scripts/**'
       - 'engine.lock.json'
   workflow_dispatch:
+    inputs:
+      publish_test_apk:
+        description: 'Upload experimental APK only after reviewing all redistribution permissions'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -42,3 +47,23 @@ jobs:
           test -d "$ANDROID_HOME/cmake/3.22.1"
       - name: Compile native Android candidate and verify ELF libraries
         run: bash scripts/build-android.sh
+      - name: Save build verification report
+        run: |
+          mkdir -p build
+          apk=upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk
+          python tools/verify_apk.py "$apk" --strict-16k > build/native-verification.json
+          sha256sum "$apk" > build/apk.sha256
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$apk" > build/signature.txt
+      - name: Upload verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindOfTime-0.4.0-validation
+          path: build/
+          if-no-files-found: error
+      - name: Upload experimental APK (manual rights-reviewed run only)
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_test_apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindOfTime-0.4.0-arm64-experimental
+          path: upstream/openxray-android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
