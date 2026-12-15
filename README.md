@@ -2,7 +2,7 @@
 
 Unofficial native Android adaptation of S.T.A.L.K.E.R.: Wind of Time 1.3. Maintained by roxas458.
 
-**0.6.0-dev** — first experimental build candidate; read-only launch preflight and verified package reporting. Version 0.4.0 successfully built 27 ARM64 native libraries with 16 KiB ELF alignment; no campaign boot or device installation verified.
+**0.6.0-dev** — first experimental build candidate; read-only launch preflight and verified package reporting. [0.6.0 ARM64 validation succeeded](https://github.com/roxas458/WindOfTime-Mobile/actions/runs/49579810772); APK upload was skipped. No campaign boot or device installation verified.
 
 **Automatic builds are disabled.** GitHub Actions is manual-only.
 
