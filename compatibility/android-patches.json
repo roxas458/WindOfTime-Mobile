@@ -1,0 +1,56 @@
+{
+  "android/app/build.gradle": [
+    [
+      "applicationId \"org.openxray\"",
+      "applicationId \"org.windof.mobile\""
+    ],
+    [
+      "versionName \"1.6.02\"",
+      "versionName \"0.2.0-dev\""
+    ],
+    [
+      "versionCode 1",
+      "versionCode 2"
+    ]
+  ],
+  "android/app/src/main/res/values/strings.xml": [
+    [
+      ">OpenXRay</string>",
+      ">Wind of Time Mobile</string>"
+    ]
+  ],
+  "android/app/src/main/res/layout/activity_launcher.xml": [
+    [
+      "/sdcard/OpenXRay",
+      "/sdcard/WindOfTime-Mobile"
+    ],
+    [
+      "Call of Pripyat (-cop)",
+      "Wind of Time 1.3 (-cop)"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/LauncherActivity.java": [
+    [
+      "\"OpenXRay\").getAbsolutePath()",
+      "\"WindOfTime-Mobile\").getAbsolutePath()"
+    ],
+    [
+      "String mode = mPrefs.getString(\"game_mode\", \"soc\");\n        if (\"cs\".equals(mode)) mRadioCs.setChecked(true);\n        else if (\"cop\".equals(mode)) mRadioCop.setChecked(true);\n        else mRadioSoc.setChecked(true);",
+      "mRadioSoc.setVisibility(android.view.View.GONE);\n        mRadioCs.setVisibility(android.view.View.GONE);\n        mRadioCop.setChecked(true);"
+    ],
+    [
+      "File dir = new File(pathStr);\n        if (!pathStr.isEmpty() && !dir.exists()) {",
+      "File dir = new File(pathStr);\n        if (basePath.isEmpty() || !new File(dir, \".windof-time-profile\").isFile()\n                || !new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)\n                .setTitle(\"Wind of Time profile required\")\n                .setMessage(\"Prepare the mod with tools/prepare_mod.py and copy the resulting cop folder into the selected base directory.\")\n                .setPositiveButton(\"OK\", null).show();\n            return;\n        }\n        if (!pathStr.isEmpty() && !dir.exists()) {"
+    ],
+    [
+      "offerCrashReportIfPending();",
+      "// Wind of Time experimental build: external crash prompt disabled."
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
+    [
+      "String[] gamedataAssets = null;",
+      "// Dedicated mod profile: never install retail overlays over mod assets.\n            if (new File(dir, \".windof-time-profile\").isFile()) {\n                AppLog.i(\"FileSystem\", \"Wind of Time profile: preserving all mod files and filesystem configuration\");\n                return;\n            }\n            String[] gamedataAssets = null;"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+"""Apply a small, revision-locked source delta to the local upstream checkout."""
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--engine", type=Path, default=ROOT / "upstream/openxray-android")
+    parser.add_argument("--check", action="store_true", help="Validate without writing")
+    args = parser.parse_args()
+    lock = json.loads((ROOT / "engine.lock.json").read_text())
+    actual = subprocess.check_output(["git", "-C", str(args.engine), "rev-parse", "HEAD"], text=True).strip()
+    if actual != lock["revision"]:
+        raise SystemExit("Engine HEAD does not match lock file")
+    changes = json.loads((ROOT / "compatibility/android-patches.json").read_text())
+    pending = []
+    for relative, pairs in changes.items():
+        path = args.engine / relative
+        original = subprocess.check_output(["git", "-C", str(args.engine), "show", f"{actual}:{relative}"]).decode("utf-8").replace("\r\n", "\n")
+        current = path.read_text(encoding="utf-8")
+        patched = original
+        for old, new in pairs:
+            if patched.count(old) != 1:
+                raise SystemExit(f"Ambiguous source anchor: {relative}")
+            patched = patched.replace(old, new, 1)
+        if current == patched:
+            continue
+        if current != original:
+            raise SystemExit(f"Unrecognized local modifications: {relative}")
+        pending.append((path, patched))
+    if not args.check:
+        for path, content in pending:
+            path.write_bytes(content.encode("utf-8"))
+    print(f"{len(pending)} files {'validated' if args.check else 'updated'}; {len(changes)-len(pending)} already patched")
+
+if __name__ == "__main__":
+    main()

@@ -1,19 +1,21 @@
 # WindOfTime-Mobile
 
-An independent, unofficial project to adapt S.T.A.L.K.E.R.: Wind of Time 1.3 to native Android (ARM64). No Windows emulation. Maintained by roxas458.
+Unofficial native Android adaptation of S.T.A.L.K.E.R.: Wind of Time 1.3. Maintained by roxas458.
 
-**0.1.0-dev — Native Android Engine Foundation**: upstream revision selected; local source acquisition, build entry point and compatibility inventory prepared. No validated APK or playable campaign yet.
+**0.2.0-dev** — experimental CoP-based launcher profile, protected mod assets, offline preparation and locked engine patch tooling. No working APK or campaign boot verified.
 
-## Build candidate (Windows PowerShell)
-
-Requires Git, JDK 17, Android SDK Platform 34, NDK 27.0.12077973 and CMake 3.22.1. Set ANDROID_HOME and JAVA_HOME appropriately.
+## Local build candidate (Windows)
+Requirements: Git, Python 3.10+, JDK 17, Android SDK 34, NDK 27.0.12077973, CMake 3.22.1. Configure JAVA_HOME and ANDROID_HOME.
 
 ```powershell
 .\scripts\Fetch-Engine.ps1
+python -m unittest discover -s tests -v
+python tools/apply_android_profile.py --check
+python tools/apply_android_profile.py
 .\scripts\Build-Android.ps1
-.\scripts\Inspect-Mod.ps1 -ModRoot "C:\Games\Wind of Time"
+python tools/prepare_mod.py "C:\Games\Wind of Time" "local-assets\cop"
 ```
 
-The build initially targets the unmodified upstream Android engine, not a Wind of Time-specific launcher. Do not copy upstream overlays into your only copy of the mod: test on a separate copy. Game and mod assets are supplied locally by the user and not redistributed here.
+Copy the prepared cop folder (including the hidden profile marker) to /storage/emulated/0/WindOfTime-Mobile/ on your test device. Do not copy into an existing installation. Select that base folder in the launcher. Android storage permissions are required. The experimental build deliberately avoids retail overlay installation; missing mobile scripts or shaders may prevent boot.
 
-See [integration notes](docs/INTEGRATION.md), [credits](AUTHORS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+See [0.2.0 status](docs/0.2.0.md), [credits](AUTHORS.md), [third-party notices](THIRD_PARTY_NOTICES.md). Original game/mod files are user-supplied. Upstream code is acquired locally with licenses intact; redistribution remains subject to license review.

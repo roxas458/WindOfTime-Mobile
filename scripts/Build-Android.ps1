@@ -10,6 +10,8 @@ if (-not $env:JAVA_HOME -or -not $env:ANDROID_HOME) { throw 'Configure JAVA_HOME
 foreach ($component in @("platforms/android-$($lock.compileSdk)", "ndk/$($lock.ndk)", "cmake/$($lock.cmake)")) {
     if (-not (Test-Path (Join-Path $env:ANDROID_HOME $component))) { throw "Missing SDK component: $component" }
 }
+& python (Join-Path $root 'tools/apply_android_profile.py')
+if ($LASTEXITCODE -ne 0) { throw 'Android profile patch failed.' }
 Push-Location $android
 try {
     & .\gradlew.bat :app:assembleDebug '-POXR_GITHUB_TOKEN=' '-POXR_GITHUB_REPO=roxas458/WindOfTime-Mobile'
