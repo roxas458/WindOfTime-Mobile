@@ -1,0 +1,138 @@
+{
+  "android/app/build.gradle": [
+    [
+      "applicationId \"org.openxray\"",
+      "applicationId \"org.windof.mobile\""
+    ],
+    [
+      "versionName \"1.6.02\"",
+      "versionName \"0.4.0-dev\""
+    ],
+    [
+      "versionCode 1",
+      "versionCode 4"
+    ],
+    [
+      "\"-DXRAY_USE_LUAJIT=ON\"",
+      "\"-DXRAY_USE_LUAJIT=ON\",\n                          \"-DXRAY_USE_GLES=ON\""
+    ]
+  ],
+  "android/app/src/main/res/values/strings.xml": [
+    [
+      ">OpenXRay</string>",
+      ">Wind of Time Mobile</string>"
+    ]
+  ],
+  "android/app/src/main/res/layout/activity_launcher.xml": [
+    [
+      "/sdcard/OpenXRay",
+      "/sdcard/WindOfTime-Mobile"
+    ],
+    [
+      "Call of Pripyat (-cop)",
+      "Wind of Time 1.3 (-cop)"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/LauncherActivity.java": [
+    [
+      "\"OpenXRay\").getAbsolutePath()",
+      "\"WindOfTime-Mobile\").getAbsolutePath()"
+    ],
+    [
+      "String mode = mPrefs.getString(\"game_mode\", \"soc\");\n        if (\"cs\".equals(mode)) mRadioCs.setChecked(true);\n        else if (\"cop\".equals(mode)) mRadioCop.setChecked(true);\n        else mRadioSoc.setChecked(true);",
+      "mRadioSoc.setVisibility(android.view.View.GONE);\n        mRadioCs.setVisibility(android.view.View.GONE);\n        mRadioCop.setChecked(true);"
+    ],
+    [
+      "File dir = new File(pathStr);\n        if (!pathStr.isEmpty() && !dir.exists()) {",
+      "File dir = new File(pathStr);\n        if (basePath.isEmpty() || !new File(dir, \".windof-time-profile\").isFile()\n                || !new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)\n                .setTitle(\"Wind of Time profile required\")\n                .setMessage(\"Prepare the mod with tools/prepare_mod.py and copy the resulting cop folder into the selected base directory.\")\n                .setPositiveButton(\"OK\", null).show();\n            return;\n        }\n        if (!pathStr.isEmpty() && !dir.exists()) {"
+    ],
+    [
+      "offerCrashReportIfPending();",
+      "// Wind of Time experimental build: external crash prompt disabled."
+    ],
+    [
+      "mBtnReportBug.setOnClickListener(v -> showBugTrackerDialog());",
+      "mBtnReportBug.setVisibility(View.GONE);"
+    ],
+    [
+      "new File(appLibDir, \"libEGL_angle.so\").exists()",
+      "new File(appLibDir, \"libEGL_angle.so\").isFile() && new File(appLibDir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "new File(dir, \"libEGL_angle.so\").exists()",
+      "new File(dir, \"libEGL_angle.so\").isFile() && new File(dir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "String finalArgs = argsBuilder.toString().trim();",
+      "if (!\"native\".equals(renderBackend) && !isAngleAvailable()) {\n            renderBackend = \"native\";\n            Toast.makeText(this, \"ANGLE unavailable; using native OpenGL ES\", Toast.LENGTH_LONG).show();\n        }\n        String finalArgs = argsBuilder.toString().trim();"
+    ],
+    [
+      "✓ ANGLE libraries detected in APK",
+      "ANGLE libraries detected; driver initialization not yet verified"
+    ],
+    [
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (dbFiles != null && dbFiles.length > 0) {",
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (!new File(dir, \".windof-time-profile\").isFile() || !new File(dir, \"fsgame.ltx\").isFile()) {\n            mTextPathStatus.setText(\"Wind of Time profile is not prepared\");\n            mTextPathStatus.setTextColor(ContextCompat.getColor(this, R.color.status_red));\n            return;\n        }\n        if (dbFiles != null && dbFiles.length > 0) {"
+    ],
+    [
+      "!new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)",
+      "!new File(dir, \"fsgame.ltx\").isFile() || AppLog.collectDatabaseArchives(dir).length == 0) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
+    [
+      "String[] gamedataAssets = null;",
+      "// Dedicated mod profile: never install retail overlays over mod assets.\n            if (new File(dir, \".windof-time-profile\").isFile()) {\n                AppLog.i(\"FileSystem\", \"Wind of Time profile: preserving all mod files and filesystem configuration\");\n                return;\n            }\n            String[] gamedataAssets = null;"
+    ],
+    [
+      "mTouchOverlay.setOverlayAlpha(opacity);",
+      "mTouchOverlay.setOverlayAlpha(Float.isFinite(opacity) ? Math.max(0.2f, Math.min(1.0f, opacity)) : 0.6f);"
+    ],
+    [
+      "mTouchOverlay.setControlsScale(scale);",
+      "mTouchOverlay.setControlsScale(Float.isFinite(scale) ? Math.max(0.7f, Math.min(2.0f, scale)) : 1.0f);"
+    ],
+    [
+      "mTouchOverlay.setLookSensitivity(sens);",
+      "mTouchOverlay.setLookSensitivity(Float.isFinite(sens) ? Math.max(0.5f, Math.min(5.0f, sens)) : 1.0f);"
+    ],
+    [
+      "        super.onPause();",
+      "        if (mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onPause();"
+    ],
+    [
+      "        super.onWindowFocusChanged(hasFocus);",
+      "        if (!hasFocus && mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onWindowFocusChanged(hasFocus);"
+    ],
+    [
+      "    private void checkAndRequestPermissions() {",
+      "    @Override\n    public void onTrimMemory(int level) {\n        super.onTrimMemory(level);\n        AppLog.i(\"Memory\", \"Android trim-memory level=\" + level);\n    }\n\n    private void checkAndRequestPermissions() {"
+    ],
+    [
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);",
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);\n                    try {\n                        android.system.Os.unsetenv(\"SDL_VIDEO_EGL_DRIVER\");\n                        android.system.Os.unsetenv(\"SDL_VIDEO_GL_DRIVER\");\n                        android.system.Os.unsetenv(\"ANGLE_DEFAULT_PLATFORM\");\n                    } catch (Exception ignored) {}"
+    ]
+  ],
+  "cmake/XRay.Android.cmake": [
+    [
+      "set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)",
+      "if (CMAKE_HOST_WIN32)\n    set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)\nelse()\n    set(FETCHCONTENT_BASE_DIR \"${CMAKE_BINARY_DIR}/_deps\" CACHE PATH \"Native dependency workspace\" FORCE)\nendif()"
+    ],
+    [
+      "# Include directories needed across engine modules on Android",
+      "# Android ARM64 also needs aligned ELF segments in fetched shared libraries.\nif (ANDROID_ABI STREQUAL \"arm64-v8a\")\n    foreach(_wot_dependency IN ITEMS SDL2 ogg OpenAL vorbis vorbisenc vorbisfile)\n        if (TARGET ${_wot_dependency})\n            target_link_options(${_wot_dependency} PRIVATE \"-Wl,-z,max-page-size=16384\")\n        endif()\n    endforeach()\nendif()\n\n# Include directories needed across engine modules on Android"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/AppLog.java": [
+    [
+      "name.toLowerCase(Locale.US).matches(\".*\\\\.db\\\\d*$\")",
+      "new File(d, name).isFile() && new File(d, name).length() > 0 && name.toLowerCase(Locale.US).matches(\".*\\\\.(db|xdb)[0-9a-z]*$\")"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/TouchOverlayView.java": [
+    [
+      "    private void updateJoystick(float x, float y) {",
+      "    public void releaseAllInputs() {\n        mJoyPointerId = -1;\n        mJoyActive = false;\n        mJoyThumbX = mJoyBaseX;\n        mJoyThumbY = mJoyBaseY;\n        resetJoystickKeys();\n        mLookPointerId = -1;\n        for (TouchButton btn : mButtons) {\n            if (btn.isPressed) {\n                btn.isPressed = false;\n                sendButtonEvent(btn, false);\n            }\n            btn.pointerId = -1;\n        }\n        invalidate();\n    }\n\n    private void updateJoystick(float x, float y) {"
+    ]
+  ]
+}

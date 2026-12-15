@@ -6,11 +6,11 @@
     ],
     [
       "versionName \"1.6.02\"",
-      "versionName \"0.4.0-dev\""
+      "versionName \"0.4.1-dev\""
     ],
     [
       "versionCode 1",
-      "versionCode 4"
+      "versionCode 5"
     ],
     [
       "\"-DXRAY_USE_LUAJIT=ON\"",
@@ -77,6 +77,10 @@
     [
       "!new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)",
       "!new File(dir, \"fsgame.ltx\").isFile() || AppLog.collectDatabaseArchives(dir).length == 0) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)"
+    ],
+    [
+      "mTextPathStatus.setText(\"✓ Found \" + dbFiles.length + \" game archives for \" + mode + \" in \" + dir.getAbsolutePath());",
+      "mTextPathStatus.setText(\"Wind of Time: \" + dbFiles.length + \" archive candidates found. Campaign compatibility not verified.\\n\" + dir.getAbsolutePath());"
     ]
   ],
   "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
