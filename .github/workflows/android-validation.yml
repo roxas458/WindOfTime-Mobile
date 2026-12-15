@@ -1,5 +1,8 @@
 name: ARM64 build validation
 on:
+  push:
+    branches: ['build/0.6.0-one-shot']
+    paths: ['.github/workflows/android-validation.yml']
   workflow_dispatch:
     inputs:
       publish_test_apk:
