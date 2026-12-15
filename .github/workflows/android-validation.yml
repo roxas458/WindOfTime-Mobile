@@ -1,0 +1,35 @@
+name: ARM64 build validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-validation.yml'
+      - 'compatibility/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'engine.lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run tooling tests
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK components
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+      - name: Compile native Android candidate and verify ELF libraries
+        run: bash scripts/build-android.sh
