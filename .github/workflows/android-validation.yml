@@ -25,6 +25,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Test Android asset importer with Java fixtures
+        run: |
+          mkdir -p /tmp/wot-asset-tests
+          javac -encoding UTF-8 -d /tmp/wot-asset-tests android-support/src/main/java/org/openxray/GameAssetsSetup.java tests/java/org/openxray/GameAssetsSetupTest.java
+          java -cp /tmp/wot-asset-tests org.openxray.GameAssetsSetupTest
       - name: Setup Android SDK command-line tools
         uses: android-actions/setup-android@v3
         with:

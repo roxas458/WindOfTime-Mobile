@@ -1,0 +1,514 @@
+{
+  "android/app/build.gradle": [
+    [
+      "applicationId \"org.openxray\"",
+      "applicationId \"org.windof.mobile\""
+    ],
+    [
+      "versionName \"1.6.02\"",
+      "versionName \"0.6.0-dev\""
+    ],
+    [
+      "versionCode 1",
+      "versionCode 11"
+    ],
+    [
+      "\"-DXRAY_USE_LUAJIT=ON\"",
+      "\"-DXRAY_USE_LUAJIT=ON\",\n                          \"-DXRAY_USE_GLES=ON\""
+    ],
+    [
+      "versionName \"0.6.0-dev\"",
+      "versionName \"0.6.1-dev\""
+    ],
+    [
+      "versionCode 11",
+      "versionCode 12"
+    ]
+  ],
+  "android/app/src/main/res/values/strings.xml": [
+    [
+      ">OpenXRay</string>",
+      ">Wind of Time Mobile</string>"
+    ]
+  ],
+  "android/app/src/main/res/layout/activity_launcher.xml": [
+    [
+      "/sdcard/OpenXRay",
+      "/sdcard/WindOfTime-Mobile"
+    ],
+    [
+      "Call of Pripyat (-cop)",
+      "Wind of Time 1.3 (-cop)"
+    ],
+    [
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<ScrollView xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:background=\"@color/bg_dark\"\n    android:fillViewport=\"true\"\n    android:focusable=\"true\"\n    android:focusableInTouchMode=\"true\">\n\n    <LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"vertical\"\n        android:padding=\"16dp\">\n\n        <!-- Header -->\n        <LinearLayout\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:orientation=\"horizontal\"\n            android:gravity=\"center_vertical\"\n            android:paddingBottom=\"12dp\">\n\n            <TextView\n                android:layout_width=\"wrap_content\"\n                android:layout_height=\"wrap_content\"\n                android:text=\"OPENXRAY\"\n                android:textColor=\"@color/amber_primary\"\n                android:textSize=\"22sp\"\n                android:textStyle=\"bold\"\n                android:letterSpacing=\"0.1\" />\n\n            <TextView\n                android:layout_width=\"wrap_content\"\n                android:layout_height=\"wrap_content\"\n                android:layout_marginStart=\"12dp\"\n                android:text=\"Port by Eternal Entropia and lesad710. Alpha v3\"\n                android:textColor=\"@color/text_muted\"\n                android:textSize=\"14sp\" />\n        </LinearLayout>\n\n        <!-- Two Columns Container -->\n        <LinearLayout\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"0dp\"\n            android:layout_weight=\"1\"\n            android:orientation=\"horizontal\">\n\n            <!-- Left Column -->\n            <LinearLayout\n                android:layout_width=\"0dp\"\n                android:layout_height=\"match_parent\"\n                android:layout_weight=\"1\"\n                android:layout_marginEnd=\"8dp\"\n                android:orientation=\"vertical\">\n\n                <!-- Card 1: Game Directory -->\n                <LinearLayout\n                    android:layout_width=\"match_parent\"\n                    android:layout_height=\"wrap_content\"\n                    android:background=\"@drawable/card_bg\"\n                    android:orientation=\"vertical\"\n                    android:padding=\"14dp\"\n                    android:layout_marginBottom=\"12dp\">\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"GAME ASSETS PATH\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"13sp\"\n                        android:textStyle=\"bold\"\n                        android:layout_marginBottom=\"8dp\" />\n\n                    <EditText\n                        android:id=\"@+id/edit_game_path\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"40dp\"\n                        android:background=\"@drawable/edittext_bg\"\n                        android:hint=\"/sdcard/WindOfTime-Mobile\"\n                        android:textColor=\"@color/text_main\"\n                        android:textColorHint=\"@color/text_muted\"\n                        android:textSize=\"13sp\"\n                        android:paddingHorizontal=\"10dp\"\n                        android:singleLine=\"true\"\n                        android:layout_marginBottom=\"8dp\" />\n\n                    <LinearLayout\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"horizontal\"\n                        android:gravity=\"center_vertical\">\n\n                        <Button\n                            android:id=\"@+id/btn_browse_path\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"38dp\"\n                            android:layout_weight=\"1\"\n                            android:background=\"@drawable/btn_secondary\"\n                            android:text=\"BROWSE\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\"\n                            android:paddingHorizontal=\"8dp\" />\n\n                        <Button\n                            android:id=\"@+id/btn_check_path\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"38dp\"\n                            android:layout_weight=\"1\"\n                            android:layout_marginStart=\"8dp\"\n                            android:background=\"@drawable/btn_secondary\"\n                            android:text=\"CHECK\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\"\n                            android:paddingHorizontal=\"8dp\" />\n\n                        <Button\n                            android:id=\"@+id/btn_view_logs\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"38dp\"\n                            android:layout_weight=\"1\"\n                            android:layout_marginStart=\"8dp\"\n                            android:background=\"@drawable/btn_secondary\"\n                            android:text=\"LOGS\"\n                            android:textColor=\"@color/amber_primary\"\n                            android:textSize=\"11sp\"\n                            android:textStyle=\"bold\"\n                            android:paddingHorizontal=\"8dp\" />\n\n                        <Button\n                            android:id=\"@+id/btn_report_bug\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"38dp\"\n                            android:layout_weight=\"1\"\n                            android:layout_marginStart=\"8dp\"\n                            android:background=\"@drawable/btn_secondary\"\n                            android:text=\"REPORT\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\"\n                            android:paddingHorizontal=\"8dp\" />\n                    </LinearLayout>\n\n                    <TextView\n                        android:id=\"@+id/text_path_status\"\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:layout_marginTop=\"6dp\"\n                        android:text=\"Checking for fsgame.ltx...\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"12sp\" />\n                </LinearLayout>\n\n                <!-- Card 2: Game Options & Arguments -->\n                <LinearLayout\n                    android:layout_width=\"match_parent\"\n                    android:layout_height=\"wrap_content\"\n                    android:background=\"@drawable/card_bg\"\n                    android:orientation=\"vertical\"\n                    android:padding=\"14dp\">\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"GAME MODE &amp; OPTIONS\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"13sp\"\n                        android:textStyle=\"bold\"\n                        android:layout_marginBottom=\"8dp\" />\n\n                    <RadioGroup\n                        android:id=\"@+id/radiogroup_gamemode\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"vertical\"\n                        android:layout_marginBottom=\"8dp\">\n\n                        <RadioButton\n                            android:id=\"@+id/radio_soc\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Shadow of Chernobyl (-soc)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"true\"\n                            android:layout_marginBottom=\"2dp\" />\n\n                        <RadioButton\n                            android:id=\"@+id/radio_cs\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Clear Sky (-cs)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:layout_marginBottom=\"2dp\" />\n\n                        <RadioButton\n                            android:id=\"@+id/radio_cop\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Wind of Time 1.3 (-cop)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\" />\n                    </RadioGroup>\n\n                    <LinearLayout\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"horizontal\"\n                        android:layout_marginBottom=\"4dp\">\n\n                        <CheckBox\n                            android:id=\"@+id/check_nointro\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Skip intro (-nointro)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"false\"\n                            android:layout_marginEnd=\"16dp\" />\n\n                        <CheckBox\n                            android:id=\"@+id/check_nosound\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"No sound (-nosound)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\" />\n                    </LinearLayout>\n\n                    <LinearLayout\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"horizontal\"\n                        android:layout_marginBottom=\"8dp\">\n\n                        <CheckBox\n                            android:id=\"@+id/check_noshadows\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"No shadows (-nodlights)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"false\"\n                            android:layout_marginEnd=\"12dp\" />\n\n                        <CheckBox\n                            android:id=\"@+id/check_dlights\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Global lighting (off = static)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"true\" />\n                    </LinearLayout>\n\n                    <LinearLayout\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"horizontal\"\n                        android:layout_marginBottom=\"8dp\">\n\n                        <CheckBox\n                            android:id=\"@+id/check_nosun\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"No sun (r2_sun off)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"false\"\n                            android:layout_marginEnd=\"12dp\" />\n\n                        <CheckBox\n                            android:id=\"@+id/check_fastdxt\"\n                            android:layout_width=\"wrap_content\"\n                            android:layout_height=\"wrap_content\"\n                            android:text=\"Fast DXT decode (bcdec)\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"12sp\"\n                            android:checked=\"true\" />\n                    </LinearLayout>\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Screen resolution:\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"11sp\"\n                        android:layout_marginBottom=\"4dp\" />\n\n                    <Spinner\n                        android:id=\"@+id/spinner_resolution\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"38dp\"\n                        android:background=\"@drawable/edittext_bg\"\n                        android:paddingHorizontal=\"8dp\"\n                        android:layout_marginBottom=\"10dp\" />\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Render backend:\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"11sp\"\n                        android:layout_marginBottom=\"4dp\" />\n\n                    <Spinner\n                        android:id=\"@+id/spinner_render_backend\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"38dp\"\n                        android:background=\"@drawable/edittext_bg\"\n                        android:paddingHorizontal=\"8dp\"\n                        android:layout_marginBottom=\"6dp\" />\n\n                    <TextView\n                        android:id=\"@+id/text_render_backend_status\"\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"11sp\"\n                        android:visibility=\"gone\"\n                        android:layout_marginBottom=\"8dp\" />\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Graphics preset:\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"11sp\"\n                        android:layout_marginBottom=\"4dp\" />\n\n                    <Spinner\n                        android:id=\"@+id/spinner_graphics_preset\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"38dp\"\n                        android:background=\"@drawable/edittext_bg\"\n                        android:paddingHorizontal=\"8dp\"\n                        android:layout_marginBottom=\"10dp\" />\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Additional arguments:\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"11sp\"\n                        android:layout_marginBottom=\"4dp\" />\n\n                    <EditText\n                        android:id=\"@+id/edit_custom_args\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"38dp\"\n                        android:background=\"@drawable/edittext_bg\"\n                        android:hint=\"e.g. -noprefetch -dbg\"\n                        android:text=\"-xclsx\"\n                        android:textColor=\"@color/text_main\"\n                        android:textColorHint=\"@color/text_muted\"\n                        android:textSize=\"12sp\"\n                        android:paddingHorizontal=\"10dp\"\n                        android:singleLine=\"true\" />\n                </LinearLayout>\n\n            </LinearLayout>\n\n            <!-- Right Column -->\n            <LinearLayout\n                android:layout_width=\"0dp\"\n                android:layout_height=\"match_parent\"\n                android:layout_weight=\"1\"\n                android:layout_marginStart=\"8dp\"\n                android:orientation=\"vertical\">\n\n                <!-- Card 3: Touch Controls Settings -->\n                <LinearLayout\n                    android:layout_width=\"match_parent\"\n                    android:layout_height=\"wrap_content\"\n                    android:background=\"@drawable/card_bg\"\n                    android:orientation=\"vertical\"\n                    android:padding=\"14dp\"\n                    android:layout_marginBottom=\"12dp\">\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"TOUCH CONTROLS\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"13sp\"\n                        android:textStyle=\"bold\"\n                        android:layout_marginBottom=\"10dp\" />\n\n                    <!-- Sensitivity Slider -->\n                    <TextView\n                        android:id=\"@+id/label_look_sens\"\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Camera sensitivity: 1.0x\"\n                        android:textColor=\"@color/text_main\"\n                        android:textSize=\"12sp\" />\n\n                    <SeekBar\n                        android:id=\"@+id/seek_look_sens\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:max=\"30\"\n                        android:progress=\"10\"\n                        android:layout_marginBottom=\"10dp\" />\n\n                    <!-- Opacity Slider -->\n                    <TextView\n                        android:id=\"@+id/label_touch_opacity\"\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Button opacity: 60%\"\n                        android:textColor=\"@color/text_main\"\n                        android:textSize=\"12sp\" />\n\n                    <SeekBar\n                        android:id=\"@+id/seek_touch_opacity\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:max=\"100\"\n                        android:progress=\"60\"\n                        android:layout_marginBottom=\"10dp\" />\n\n                    <!-- Scale Slider -->\n                    <TextView\n                        android:id=\"@+id/label_touch_scale\"\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"Button size: 100%\"\n                        android:textColor=\"@color/text_main\"\n                        android:textSize=\"12sp\" />\n\n                    <SeekBar\n                        android:id=\"@+id/seek_touch_scale\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:max=\"150\"\n                        android:progress=\"100\"\n                        android:layout_marginBottom=\"14dp\" />\n\n                    <!-- Edit Controls Layout Button -->\n                    <Button\n                        android:id=\"@+id/btn_edit_touch_layout\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"40dp\"\n                        android:background=\"@drawable/btn_secondary\"\n                        android:text=\"✏ EDIT CONTROLS LAYOUT\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"12sp\"\n                        android:textStyle=\"bold\"\n                        android:letterSpacing=\"0.05\" />\n                </LinearLayout>\n\n                <!-- Card 4: Launch Action -->\n                <LinearLayout\n                    android:layout_width=\"match_parent\"\n                    android:layout_height=\"wrap_content\"\n                    android:background=\"@drawable/card_bg\"\n                    android:orientation=\"vertical\"\n                    android:padding=\"14dp\">\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:text=\"NEW GAME DIFFICULTY\"\n                        android:textColor=\"@color/amber_primary\"\n                        android:textSize=\"12sp\"\n                        android:textStyle=\"bold\"\n                        android:layout_marginBottom=\"6dp\" />\n\n                    <RadioGroup\n                        android:id=\"@+id/radiogroup_difficulty\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"wrap_content\"\n                        android:orientation=\"horizontal\"\n                        android:layout_marginBottom=\"12dp\">\n\n                        <RadioButton\n                            android:id=\"@+id/radio_diff_novice\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"wrap_content\"\n                            android:layout_weight=\"1\"\n                            android:text=\"Novice\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\"\n                            android:checked=\"true\" />\n\n                        <RadioButton\n                            android:id=\"@+id/radio_diff_stalker\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"wrap_content\"\n                            android:layout_weight=\"1\"\n                            android:text=\"Stalker\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\" />\n\n                        <RadioButton\n                            android:id=\"@+id/radio_diff_veteran\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"wrap_content\"\n                            android:layout_weight=\"1\"\n                            android:text=\"Veteran\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\" />\n\n                        <RadioButton\n                            android:id=\"@+id/radio_diff_master\"\n                            android:layout_width=\"0dp\"\n                            android:layout_height=\"wrap_content\"\n                            android:layout_weight=\"1\"\n                            android:text=\"Master\"\n                            android:textColor=\"@color/text_main\"\n                            android:textSize=\"11sp\" />\n                    </RadioGroup>\n\n                    <Button\n                        android:id=\"@+id/btn_start_new_game\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"48dp\"\n                        android:background=\"@drawable/btn_launch_new\"\n                        android:text=\"★ START NEW GAME\"\n                        android:textColor=\"#FFFFFF\"\n                        android:textSize=\"15sp\"\n                        android:textStyle=\"bold\"\n                        android:letterSpacing=\"0.05\"\n                        android:layout_marginBottom=\"8dp\" />\n\n                    <Button\n                        android:id=\"@+id/btn_start_game\"\n                        android:layout_width=\"match_parent\"\n                        android:layout_height=\"44dp\"\n                        android:background=\"@drawable/btn_launch\"\n                        android:text=\"▶ MAIN MENU\"\n                        android:textColor=\"#000000\"\n                        android:textSize=\"14sp\"\n                        android:textStyle=\"bold\"\n                        android:letterSpacing=\"0.05\" />\n\n                    <TextView\n                        android:layout_width=\"wrap_content\"\n                        android:layout_height=\"wrap_content\"\n                        android:layout_gravity=\"center_horizontal\"\n                        android:layout_marginTop=\"8dp\"\n                        android:text=\"«Start New Game» launches directly into gameplay without main menu\"\n                        android:textColor=\"@color/text_muted\"\n                        android:textSize=\"11sp\" />\n                </LinearLayout>\n\n            </LinearLayout>\n\n        </LinearLayout>\n\n        <!-- Disclaimer Footer -->\n        <TextView\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"14dp\"\n            android:layout_marginBottom=\"6dp\"\n            android:gravity=\"center\"\n            android:text=\"The author is not affiliated with GSC Game World in any way.&#10;Distributed under the MIT License.\"\n            android:textColor=\"@color/text_muted\"\n            android:textSize=\"11sp\" />\n\n    </LinearLayout>\n\n</ScrollView>\n",
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\" android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" android:orientation=\"vertical\" android:background=\"#101415\" android:focusable=\"true\" android:focusableInTouchMode=\"true\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:paddingStart=\"16dp\" android:paddingEnd=\"16dp\" android:paddingTop=\"8dp\" android:paddingBottom=\"8dp\" android:background=\"#181D1E\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"WIND OF TIME\" android:textColor=\"#EBE9E1\" android:textSize=\"24sp\" android:fontFamily=\"sans-serif-condensed\" android:textStyle=\"bold\" android:letterSpacing=\"0.08\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"MOBILE  /  ANDROID  •  0.6.1\" android:textColor=\"#D8AD67\" android:textSize=\"12sp\" android:letterSpacing=\"0.08\" />\n</LinearLayout>\n<ScrollView android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:fillViewport=\"true\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"horizontal\" android:id=\"@+id/launcher_columns\" android:padding=\"10dp\">\n<LinearLayout android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:id=\"@+id/launcher_left\" android:layout_weight=\"1\" android:layout_marginEnd=\"5dp\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:background=\"@drawable/card_bg\" android:padding=\"12dp\" android:layout_marginBottom=\"10dp\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"01  /  ФАЙЛЫ ИГРЫ\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textStyle=\"bold\" android:letterSpacing=\"0.055\" android:layout_marginBottom=\"9dp\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Выберите папку с подготовленным каталогом cop.\" android:textColor=\"#A8B0AC\" android:textSize=\"12sp\" android:layout_marginBottom=\"6dp\" />\n<EditText android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/edit_game_path\" android:background=\"@drawable/edittext_bg\" android:textColor=\"#EBE9E1\" android:textColorHint=\"#A8B0AC\" android:textSize=\"13sp\" android:paddingStart=\"10dp\" android:paddingEnd=\"10dp\" android:singleLine=\"true\" android:inputType=\"textNoSuggestions\" android:hint=\"/sdcard/WindOfTime-Mobile\" android:layout_marginBottom=\"8dp\" android:contentDescription=\"Путь к файлам игры\" />\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"horizontal\">\n<Button android:layout_width=\"0dp\" android:layout_height=\"48dp\" android:id=\"@+id/btn_browse_path\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#EBE9E1\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:layout_weight=\"1\" android:text=\"Обзор\" />\n<Button android:layout_width=\"0dp\" android:layout_height=\"48dp\" android:id=\"@+id/btn_check_path\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#EBE9E1\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:layout_weight=\"1\" android:layout_marginStart=\"6dp\" android:text=\"Проверить\" />\n<Button android:layout_width=\"0dp\" android:layout_height=\"48dp\" android:id=\"@+id/btn_view_logs\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#EBE9E1\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:layout_weight=\"1\" android:layout_marginStart=\"6dp\" android:text=\"Журнал\" />\n<Button android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/btn_report_bug\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#EBE9E1\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:visibility=\"gone\" android:text=\"Отчёт\" />\n</LinearLayout>\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Проверка ресурсов…\" android:textColor=\"#D8AD67\" android:textSize=\"12sp\" android:id=\"@+id/text_path_status\" android:background=\"@drawable/edittext_bg\" android:padding=\"10dp\" android:layout_marginTop=\"8dp\" android:accessibilityLiveRegion=\"polite\" />\n</LinearLayout>\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:background=\"@drawable/card_bg\" android:padding=\"12dp\" android:layout_marginBottom=\"10dp\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"02  /  ГРАФИКА\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textStyle=\"bold\" android:letterSpacing=\"0.055\" android:layout_marginBottom=\"9dp\" />\n<RadioGroup android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radiogroup_gamemode\" android:orientation=\"vertical\">\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_soc\" android:minHeight=\"44dp\" android:text=\"Shadow of Chernobyl\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:visibility=\"gone\" />\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_cs\" android:minHeight=\"44dp\" android:text=\"Clear Sky\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:visibility=\"gone\" />\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_cop\" android:minHeight=\"44dp\" android:text=\"Ветер времени 1.3\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"true\" />\n</RadioGroup>\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Качество графики\" android:textColor=\"#A8B0AC\" android:textSize=\"12sp\" android:layout_marginBottom=\"6dp\" />\n<Spinner android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/spinner_graphics_preset\" android:background=\"@drawable/edittext_bg\" android:paddingStart=\"10dp\" android:paddingEnd=\"10dp\" android:layout_marginBottom=\"8dp\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Разрешение экрана\" android:textColor=\"#A8B0AC\" android:textSize=\"12sp\" android:layout_marginBottom=\"6dp\" />\n<Spinner android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/spinner_resolution\" android:background=\"@drawable/edittext_bg\" android:paddingStart=\"10dp\" android:paddingEnd=\"10dp\" android:layout_marginBottom=\"8dp\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Графический API\" android:textColor=\"#A8B0AC\" android:textSize=\"12sp\" android:layout_marginBottom=\"6dp\" />\n<Spinner android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/spinner_render_backend\" android:background=\"@drawable/edittext_bg\" android:paddingStart=\"10dp\" android:paddingEnd=\"10dp\" android:layout_marginBottom=\"8dp\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"\" android:textColor=\"#D8AD67\" android:textSize=\"12sp\" android:id=\"@+id/text_render_backend_status\" android:visibility=\"gone\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_dlights\" android:minHeight=\"44dp\" android:text=\"Динамическое освещение\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"true\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_noshadows\" android:minHeight=\"44dp\" android:text=\"Отключить динамические источники света\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"false\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_nosun\" android:minHeight=\"44dp\" android:text=\"Отключить солнце\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"false\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_fastdxt\" android:minHeight=\"44dp\" android:text=\"Быстрое декодирование текстур\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"true\" />\n</LinearLayout>\n</LinearLayout>\n<LinearLayout android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:id=\"@+id/launcher_right\" android:layout_weight=\"1\" android:layout_marginStart=\"5dp\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:background=\"@drawable/card_bg\" android:padding=\"12dp\" android:layout_marginBottom=\"10dp\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"03  /  УПРАВЛЕНИЕ\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textStyle=\"bold\" android:letterSpacing=\"0.055\" android:layout_marginBottom=\"9dp\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Чувствительность камеры: 1.0x\" android:textColor=\"#EBE9E1\" android:textSize=\"14sp\" android:id=\"@+id/label_look_sens\" />\n<SeekBar android:layout_width=\"match_parent\" android:layout_height=\"42dp\" android:id=\"@+id/seek_look_sens\" android:max=\"30\" android:progress=\"10\" android:progressTint=\"#92B8AF\" android:thumbTint=\"#92B8AF\" android:contentDescription=\"Чувствительность камеры: 1.0x\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Прозрачность кнопок: 60%\" android:textColor=\"#EBE9E1\" android:textSize=\"14sp\" android:id=\"@+id/label_touch_opacity\" />\n<SeekBar android:layout_width=\"match_parent\" android:layout_height=\"42dp\" android:id=\"@+id/seek_touch_opacity\" android:max=\"100\" android:progress=\"60\" android:progressTint=\"#92B8AF\" android:thumbTint=\"#92B8AF\" android:contentDescription=\"Прозрачность кнопок: 60%\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Размер кнопок: 100%\" android:textColor=\"#EBE9E1\" android:textSize=\"14sp\" android:id=\"@+id/label_touch_scale\" />\n<SeekBar android:layout_width=\"match_parent\" android:layout_height=\"42dp\" android:id=\"@+id/seek_touch_scale\" android:max=\"150\" android:progress=\"100\" android:progressTint=\"#92B8AF\" android:thumbTint=\"#92B8AF\" android:contentDescription=\"Размер кнопок: 100%\" />\n<Button android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/btn_edit_touch_layout\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:text=\"Настроить расположение кнопок\" />\n</LinearLayout>\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:background=\"@drawable/card_bg\" android:padding=\"12dp\" android:layout_marginBottom=\"10dp\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"04  /  НОВАЯ ИГРА\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textStyle=\"bold\" android:letterSpacing=\"0.055\" android:layout_marginBottom=\"9dp\" />\n<RadioGroup android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radiogroup_difficulty\" android:orientation=\"vertical\">\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_diff_novice\" android:minHeight=\"44dp\" android:text=\"Новичок\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"true\" />\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_diff_stalker\" android:minHeight=\"44dp\" android:text=\"Сталкер\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" />\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_diff_veteran\" android:minHeight=\"44dp\" android:text=\"Ветеран\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" />\n<RadioButton android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/radio_diff_master\" android:minHeight=\"44dp\" android:text=\"Мастер\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" />\n</RadioGroup>\n</LinearLayout>\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:background=\"@drawable/card_bg\" android:padding=\"12dp\" android:layout_marginBottom=\"10dp\">\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"05  /  ПАРАМЕТРЫ ЗАПУСКА\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textStyle=\"bold\" android:letterSpacing=\"0.055\" android:layout_marginBottom=\"9dp\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_nointro\" android:minHeight=\"44dp\" android:text=\"Пропустить вступление\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"false\" />\n<CheckBox android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/check_nosound\" android:minHeight=\"44dp\" android:text=\"Отключить звук\" android:textColor=\"#EBE9E1\" android:buttonTint=\"#92B8AF\" android:textSize=\"13sp\" android:checked=\"false\" />\n<TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Дополнительные аргументы\" android:textColor=\"#A8B0AC\" android:textSize=\"12sp\" android:layout_marginBottom=\"6dp\" />\n<EditText android:layout_width=\"match_parent\" android:layout_height=\"48dp\" android:id=\"@+id/edit_custom_args\" android:background=\"@drawable/edittext_bg\" android:textColor=\"#EBE9E1\" android:textColorHint=\"#A8B0AC\" android:textSize=\"13sp\" android:paddingStart=\"10dp\" android:paddingEnd=\"10dp\" android:singleLine=\"true\" android:inputType=\"textNoSuggestions\" android:hint=\"-xclsx\" android:text=\"-xclsx\" />\n</LinearLayout>\n</LinearLayout>\n</LinearLayout>\n</ScrollView>\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"horizontal\" android:padding=\"10dp\" android:background=\"#181D1E\">\n<Button android:layout_width=\"0dp\" android:layout_height=\"48dp\" android:id=\"@+id/btn_start_new_game\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_secondary\" android:textColor=\"#D8AD67\" android:textSize=\"13sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:layout_weight=\"1\" android:text=\"Новая игра\" />\n<Button android:layout_width=\"0dp\" android:layout_height=\"48dp\" android:id=\"@+id/btn_start_game\" android:minHeight=\"48dp\" android:minWidth=\"0dp\" android:background=\"@drawable/btn_launch\" android:textColor=\"#121817\" android:textSize=\"15sp\" android:textAllCaps=\"false\" android:paddingStart=\"6dp\" android:paddingEnd=\"6dp\" android:layout_weight=\"2\" android:layout_marginStart=\"8dp\" android:backgroundTint=\"#D8AD67\" android:textStyle=\"bold\" android:text=\"Запустить игру\" />\n</LinearLayout>\n</LinearLayout>\n"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/LauncherActivity.java": [
+    [
+      "\"OpenXRay\").getAbsolutePath()",
+      "\"WindOfTime-Mobile\").getAbsolutePath()"
+    ],
+    [
+      "String mode = mPrefs.getString(\"game_mode\", \"soc\");\n        if (\"cs\".equals(mode)) mRadioCs.setChecked(true);\n        else if (\"cop\".equals(mode)) mRadioCop.setChecked(true);\n        else mRadioSoc.setChecked(true);",
+      "mRadioSoc.setVisibility(android.view.View.GONE);\n        mRadioCs.setVisibility(android.view.View.GONE);\n        mRadioCop.setChecked(true);"
+    ],
+    [
+      "File dir = new File(pathStr);\n        if (!pathStr.isEmpty() && !dir.exists()) {",
+      "File dir = new File(pathStr);\n        if (basePath.isEmpty() || !new File(dir, \".windof-time-profile\").isFile()\n                || !new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)\n                .setTitle(\"Wind of Time profile required\")\n                .setMessage(\"Prepare the mod with tools/prepare_mod.py and copy the resulting cop folder into the selected base directory.\")\n                .setPositiveButton(\"OK\", null).show();\n            return;\n        }\n        if (!pathStr.isEmpty() && !dir.exists()) {"
+    ],
+    [
+      "offerCrashReportIfPending();",
+      "// Wind of Time experimental build: external crash prompt disabled."
+    ],
+    [
+      "mBtnReportBug.setOnClickListener(v -> showBugTrackerDialog());",
+      "mBtnReportBug.setVisibility(View.GONE);"
+    ],
+    [
+      "new File(appLibDir, \"libEGL_angle.so\").exists()",
+      "new File(appLibDir, \"libEGL_angle.so\").isFile() && new File(appLibDir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "new File(dir, \"libEGL_angle.so\").exists()",
+      "new File(dir, \"libEGL_angle.so\").isFile() && new File(dir, \"libGLESv2_angle.so\").isFile()"
+    ],
+    [
+      "String finalArgs = argsBuilder.toString().trim();",
+      "if (!\"native\".equals(renderBackend) && !isAngleAvailable()) {\n            renderBackend = \"native\";\n            Toast.makeText(this, \"ANGLE unavailable; using native OpenGL ES\", Toast.LENGTH_LONG).show();\n        }\n        String finalArgs = argsBuilder.toString().trim();"
+    ],
+    [
+      "✓ ANGLE libraries detected in APK",
+      "ANGLE libraries detected; driver initialization not yet verified"
+    ],
+    [
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (dbFiles != null && dbFiles.length > 0) {",
+      "File[] dbFiles = AppLog.collectDatabaseArchives(dir);\n        if (!new File(dir, \".windof-time-profile\").isFile() || !new File(dir, \"fsgame.ltx\").isFile()) {\n            mTextPathStatus.setText(\"Wind of Time profile is not prepared\");\n            mTextPathStatus.setTextColor(ContextCompat.getColor(this, R.color.status_red));\n            return;\n        }\n        if (dbFiles != null && dbFiles.length > 0) {"
+    ],
+    [
+      "!new File(dir, \"fsgame.ltx\").isFile()) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)",
+      "!new File(dir, \"fsgame.ltx\").isFile() || AppLog.collectDatabaseArchives(dir).length == 0) {\n            new androidx.appcompat.app.AlertDialog.Builder(this)"
+    ],
+    [
+      "mTextPathStatus.setText(\"✓ Found \" + dbFiles.length + \" game archives for \" + mode + \" in \" + dir.getAbsolutePath());",
+      "mTextPathStatus.setText(\"Wind of Time: \" + dbFiles.length + \" archive candidates found. Campaign compatibility not verified.\\n\" + dir.getAbsolutePath());"
+    ],
+    [
+      "        setContentView(R.layout.activity_launcher);",
+      "        setContentView(R.layout.activity_launcher);\n        adaptLauncherColumns();"
+    ],
+    [
+      "    private void initViews() {",
+      "    private void adaptLauncherColumns() {\n        android.widget.LinearLayout columns = findViewById(R.id.launcher_columns);\n        if (getResources().getConfiguration().screenWidthDp < 640) {\n            columns.setOrientation(android.widget.LinearLayout.VERTICAL);\n            for (int child : new int[]{R.id.launcher_left, R.id.launcher_right}) {\n                findViewById(child).setLayoutParams(new android.widget.LinearLayout.LayoutParams(\n                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,\n                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT));\n            }\n        }\n    }\n\n    @Override\n    protected void onResume() {\n        super.onResume();\n        if (mEditGamePath != null) checkGamePathStatus();\n    }\n\n    private void initViews() {"
+    ],
+    [
+      "            mTextPathStatus.setText(\"Path not specified\");",
+      "            mTextPathStatus.setText(\"Выберите папку с ресурсами игры.\");"
+    ],
+    [
+      "            mTextPathStatus.setText(\"Wind of Time profile is not prepared\");",
+      "            mTextPathStatus.setText(\"Профиль не подготовлен. Нужен каталог cop с fsgame.ltx и .windof-time-profile. Проверьте доступ к файлам.\");"
+    ],
+    [
+      "                .setTitle(\"Wind of Time profile required\")",
+      "                .setTitle(\"Нужны ресурсы игры\")"
+    ],
+    [
+      "                .setMessage(\"Prepare the mod with tools/prepare_mod.py and copy the resulting cop folder into the selected base directory.\")",
+      "                .setMessage(\"Подготовьте оригинальные файлы модификации на ПК через tools/prepare_mod.py. Скопируйте полученный каталог cop в выбранную папку, затем нажмите «Проверить».\")"
+    ],
+    [
+      "            clipboard.setPrimaryClip(ClipData.newPlainText(\"OpenXRay Logs\", text));",
+      "            clipboard.setPrimaryClip(ClipData.newPlainText(\"Журнал Wind of Time Mobile\", text));"
+    ],
+    [
+      "            .setTitle(\"OpenXRay Logs\")",
+      "            .setTitle(\"Журнал Wind of Time Mobile\")"
+    ],
+    [
+      "            .setPositiveButton(\"Share Zip\", (dialog, which) -> {",
+      "            .setPositiveButton(\"Поделиться ZIP\", (dialog, which) -> {"
+    ],
+    [
+      "                mLabelLookSens.setText(String.format(Locale.US, \"Camera sensitivity: %.1fx\", val));",
+      "                mLabelLookSens.setText(String.format(Locale.US, \"Чувствительность камеры: %.1fx\", val));"
+    ],
+    [
+      "        mLabelLookSens.setText(String.format(Locale.US, \"Camera sensitivity: %.1fx\", lookSens / 10.0f));",
+      "        mLabelLookSens.setText(String.format(Locale.US, \"Чувствительность камеры: %.1fx\", lookSens / 10.0f));"
+    ],
+    [
+      "                mLabelTouchOpacity.setText(String.format(Locale.US, \"Button opacity: %d%%\", val));",
+      "                mLabelTouchOpacity.setText(String.format(Locale.US, \"Прозрачность кнопок: %d%%\", val));"
+    ],
+    [
+      "        mLabelTouchOpacity.setText(String.format(Locale.US, \"Button opacity: %d%%\", opacity));",
+      "        mLabelTouchOpacity.setText(String.format(Locale.US, \"Прозрачность кнопок: %d%%\", opacity));"
+    ],
+    [
+      "                mLabelTouchScale.setText(String.format(Locale.US, \"Button size: %d%%\", val));",
+      "                mLabelTouchScale.setText(String.format(Locale.US, \"Размер кнопок: %d%%\", val));"
+    ],
+    [
+      "        mLabelTouchScale.setText(String.format(Locale.US, \"Button size: %d%%\", scale));",
+      "        mLabelTouchScale.setText(String.format(Locale.US, \"Размер кнопок: %d%%\", scale));"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"None (set in game)\", \"none\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Настроить в игре\", \"none\"));"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Potato (max speed)\", \"potato\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Максимальная скорость\", \"potato\"));"
+    ],
+    [
+      "        if (\"minimum\".equals(presetId)) return \"Minimum\";",
+      "        if (\"minimum\".equals(presetId)) return \"Минимальное\";"
+    ],
+    [
+      "        if (\"potato\".equals(presetId)) return \"Minimum\";",
+      "        if (\"potato\".equals(presetId)) return \"Минимальное\";"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Minimum\", \"minimum\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Минимальное\", \"minimum\"));"
+    ],
+    [
+      "        if (\"low\".equals(presetId)) return \"Low\";",
+      "        if (\"low\".equals(presetId)) return \"Низкое\";"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Low\", \"low\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Низкое\", \"low\"));"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Balanced\", \"balanced\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Среднее\", \"balanced\"));"
+    ],
+    [
+      "        if (\"high\".equals(presetId)) return \"High\";",
+      "        if (\"high\".equals(presetId)) return \"Высокое\";"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"High\", \"high\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Высокое\", \"high\"));"
+    ],
+    [
+      "        if (\"extreme\".equals(presetId)) return \"Extreme\";",
+      "        if (\"extreme\".equals(presetId)) return \"Максимальное\";"
+    ],
+    [
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Extreme\", \"extreme\"));",
+      "        mGraphicsPresetList.add(new GraphicsPresetItem(\"Максимальное\", \"extreme\"));"
+    ],
+    [
+      "        mRenderBackendList.add(new RenderBackendItem(\"Native OpenGL ES\", \"native\"));",
+      "        mRenderBackendList.add(new RenderBackendItem(\"OpenGL ES (нативный)\", \"native\"));"
+    ],
+    [
+      "            mTextPathStatus.setText(\"Wind of Time: \" + dbFiles.length + \" archive candidates found. Campaign compatibility not verified.\\n\" + dir.getAbsolutePath());",
+      "            mTextPathStatus.setText(\"Найдено архивов: \" + dbFiles.length + \". Можно проверить запуск; совместимость кампании ещё не подтверждена.\");"
+    ],
+    [
+      "            mTextPathStatus.setText(\"✗ No game archives in \" + dir.getAbsolutePath() + \" — copy the \" + mode + \" archives there\");",
+      "            mTextPathStatus.setText(\"Архивы игры не найдены в \" + dir.getAbsolutePath());"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/OpenXRayActivity.java": [
+    [
+      "String[] gamedataAssets = null;",
+      "// Dedicated mod profile: never install retail overlays over mod assets.\n            if (new File(dir, \".windof-time-profile\").isFile()) {\n                AppLog.i(\"FileSystem\", \"Wind of Time profile: preserving all mod files and filesystem configuration\");\n                return;\n            }\n            String[] gamedataAssets = null;"
+    ],
+    [
+      "mTouchOverlay.setOverlayAlpha(opacity);",
+      "mTouchOverlay.setOverlayAlpha(Float.isFinite(opacity) ? Math.max(0.2f, Math.min(1.0f, opacity)) : 0.6f);"
+    ],
+    [
+      "mTouchOverlay.setControlsScale(scale);",
+      "mTouchOverlay.setControlsScale(Float.isFinite(scale) ? Math.max(0.7f, Math.min(2.0f, scale)) : 1.0f);"
+    ],
+    [
+      "mTouchOverlay.setLookSensitivity(sens);",
+      "mTouchOverlay.setLookSensitivity(Float.isFinite(sens) ? Math.max(0.5f, Math.min(5.0f, sens)) : 1.0f);"
+    ],
+    [
+      "        super.onPause();",
+      "        if (mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onPause();"
+    ],
+    [
+      "        super.onWindowFocusChanged(hasFocus);",
+      "        if (!hasFocus && mTouchOverlay != null) mTouchOverlay.releaseAllInputs();\n        super.onWindowFocusChanged(hasFocus);"
+    ],
+    [
+      "    private void checkAndRequestPermissions() {",
+      "    @Override\n    public void onTrimMemory(int level) {\n        super.onTrimMemory(level);\n        AppLog.i(\"Memory\", \"Android trim-memory level=\" + level);\n    }\n\n    private void checkAndRequestPermissions() {"
+    ],
+    [
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);",
+      "AppLog.e(\"RenderBackend\", \"Failed to set environment variables for ANGLE: \" + e.getMessage(), e);\n                    try {\n                        android.system.Os.unsetenv(\"SDL_VIDEO_EGL_DRIVER\");\n                        android.system.Os.unsetenv(\"SDL_VIDEO_GL_DRIVER\");\n                        android.system.Os.unsetenv(\"ANGLE_DEFAULT_PLATFORM\");\n                    } catch (Exception ignored) {}"
+    ],
+    [
+      "        new Thread(() -> {\n            try {\n                createGameDirectories();\n            } finally {\n                synchronized (mInitLock) {\n                    mGameDataReady = true;\n                }\n                runOnUiThread(this::completeGameInit);\n            }\n        }, \"GameDataInitThread\").start();",
+      "        new Thread(() -> {\n            boolean ready = false;\n            try {\n                ready = validateModProfile();\n            } catch (Exception e) {\n                AppLog.e(\"FileSystem\", \"Mod profile validation failed\", e);\n            }\n            final boolean success = ready;\n            synchronized (mInitLock) {\n                mGameDataReady = success;\n            }\n            runOnUiThread(() -> {\n                if (success) {\n                    completeGameInit();\n                } else if (!isFinishing() && !isDestroyed()) {\n                    hideLoadingOverlay();\n                    Toast.makeText(this, \"Mod profile missing or unreadable. Prepare Wind of Time resources first.\", Toast.LENGTH_LONG).show();\n                    finish();\n                }\n            });\n        }, \"GameDataInitThread\").start();"
+    ],
+    [
+      "    private void createGameDirectories() {",
+      "    // Do not install stock overlays or mark invalid data ready.\n    private boolean validateModProfile() {\n        Intent intent = getIntent();\n        String path = intent == null ? null : intent.getStringExtra(\"extra_game_path\");\n        if (path == null || path.trim().isEmpty()) return false;\n        File dir = new File(path.trim());\n        File marker = new File(dir, \".windof-time-profile\");\n        File fs = new File(dir, \"fsgame.ltx\");\n        boolean valid = dir.isDirectory() && marker.isFile() && marker.canRead()\n            && fs.isFile() && fs.canRead() && fs.length() > 0\n            && AppLog.collectDatabaseArchives(dir).length > 0;\n        AppLog.i(\"FileSystem\", \"Wind of Time read-only profile preflight: \" + valid);\n        return valid;\n    }\n\n    private void createGameDirectories() {"
+    ]
+  ],
+  "cmake/XRay.Android.cmake": [
+    [
+      "set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)",
+      "if (CMAKE_HOST_WIN32)\n    set(FETCHCONTENT_BASE_DIR \"C:/oxr_deps\" CACHE PATH \"Short directory to avoid Windows MAX_PATH\" FORCE)\nelse()\n    set(FETCHCONTENT_BASE_DIR \"${CMAKE_BINARY_DIR}/_deps\" CACHE PATH \"Native dependency workspace\" FORCE)\nendif()"
+    ],
+    [
+      "# Include directories needed across engine modules on Android",
+      "# Android ARM64 also needs aligned ELF segments in fetched shared libraries.\nif (ANDROID_ABI STREQUAL \"arm64-v8a\")\n    foreach(_wot_dependency IN ITEMS SDL2 ogg OpenAL vorbis vorbisenc vorbisfile)\n        if (TARGET ${_wot_dependency})\n            target_link_options(${_wot_dependency} PRIVATE \"-Wl,-z,max-page-size=16384\")\n        endif()\n    endforeach()\nendif()\n\n# Include directories needed across engine modules on Android"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/AppLog.java": [
+    [
+      "name.toLowerCase(Locale.US).matches(\".*\\\\.db\\\\d*$\")",
+      "new File(d, name).isFile() && new File(d, name).length() > 0 && name.toLowerCase(Locale.US).matches(\".*\\\\.(db|xdb)[0-9a-z]*$\")"
+    ]
+  ],
+  "android/app/src/main/java/org/openxray/TouchOverlayView.java": [
+    [
+      "    private void updateJoystick(float x, float y) {",
+      "    public void releaseAllInputs() {\n        mJoyPointerId = -1;\n        mJoyActive = false;\n        mJoyThumbX = mJoyBaseX;\n        mJoyThumbY = mJoyBaseY;\n        resetJoystickKeys();\n        mLookPointerId = -1;\n        for (TouchButton btn : mButtons) {\n            if (btn.isPressed) {\n                btn.isPressed = false;\n                sendButtonEvent(btn, false);\n            }\n            btn.pointerId = -1;\n        }\n        invalidate();\n    }\n\n    private void updateJoystick(float x, float y) {"
+    ]
+  ],
+  "src/xrCore/LocatorAPI.cpp": [
+    [
+      "    ::lseek(fd, 0L, SEEK_SET);\n\n    while (true)",
+      "    if (::lseek(fd, 0L, SEEK_SET) == -1)\n        return nullptr;\n\n    while (true)"
+    ],
+    [
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &dwType, 4);\n        if (read_byte != 4)\n            return nullptr;"
+    ],
+    [
+      "        read_byte = _read(fd, &tempSize, 4);\n        dwSize = tempSize;\n        if (read_byte == -1)\n            return nullptr;\n        else if (read_byte == 0)\n            return nullptr;",
+      "        read_byte = _read(fd, &tempSize, 4);\n        if (read_byte != 4)\n            return nullptr;\n        dwSize = tempSize;\n        const auto offset = ::lseek(fd, 0, SEEK_CUR);\n        if (offset < 0 || static_cast<size_t>(offset) > archiveSize ||\n            dwSize > archiveSize - static_cast<size_t>(offset))\n        {\n            Msg(\"[error] Invalid archive chunk bounds: %s\", archiveName);\n            return nullptr;\n        }"
+    ],
+    [
+      "            read_byte = _read(fd, src_data, dwSize);\n\n            VERIFY(static_cast<size_t>(read_byte) == dwSize);",
+      "            read_byte = _read(fd, src_data, dwSize);\n            if (read_byte < 0 || static_cast<size_t>(read_byte) != dwSize)\n            {\n                xr_free(src_data);\n                return nullptr;\n            }"
+    ],
+    [
+      "    size = reader.r_u16();\n    size_real = reader.r_u32();",
+      "    R_ASSERT2(reader.elapsed() >= 2, \"Truncated archive directory entry\");\n    size = reader.r_u16();\n    R_ASSERT2(size >= ELEMENTS_SIZE && reader.elapsed() >= size,\n        \"Invalid archive directory entry size\");\n    size_real = reader.r_u32();"
+    ],
+    [
+      "    VERIFY(name_length < sizeof(name));",
+      "    R_ASSERT2(name_length < sizeof(name), \"Archive filename exceeds directory entry capacity\");"
+    ],
+    [
+      "        archive_file_header header{ *hdr };\n\n        string_path full;",
+      "        archive_file_header header{ *hdr };\n        R_ASSERT2(static_cast<size_t>(header.ptr) <= A.size &&\n            static_cast<size_t>(header.size_compr) <= A.size - static_cast<size_t>(header.ptr),\n            \"Archive file entry exceeds archive bounds\");\n\n        string_path full;"
+    ]
+  ],
+  "src/xrScriptEngine/script_engine.cpp": [
+    [
+      "    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))",
+      "    // UTF-8 BOM is not part of Lua source syntax.\n    if (tSize >= 3 && static_cast<unsigned char>(caBuffer[0]) == 0xEF &&\n        static_cast<unsigned char>(caBuffer[1]) == 0xBB &&\n        static_cast<unsigned char>(caBuffer[2]) == 0xBF)\n    {\n        caBuffer += 3;\n        tSize -= 3;\n    }\n    int l_iErrorCode;\n    if (caNameSpaceName && xr_strcmp(GlobalNamespace, caNameSpaceName))"
+    ],
+    [
+      "        const size_t total_size = str_len + tSize;\n        if (total_size >= scriptBufferSize)\n        {\n            scriptBufferSize = total_size;\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, scriptBufferSize);\n        }\n        xr_strcpy(scriptBuffer, total_size, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, tSize + str_len, caScriptName);",
+      "        if (tSize > static_cast<size_t>(-1) - str_len - 1)\n        {\n            script_log(LuaMessageType::Error, \"Script buffer size overflow: %s\", caScriptName);\n            return false;\n        }\n        const size_t total_size = str_len + tSize;\n        const size_t required = total_size + 1;\n        if (required > scriptBufferSize)\n        {\n            scriptBuffer = (char*)xr_realloc(scriptBuffer, required);\n            scriptBufferSize = required;\n        }\n        xr_strcpy(scriptBuffer, required, insert);\n        CopyMemory(scriptBuffer + str_len, caBuffer, tSize);\n        scriptBuffer[total_size] = 0;\n        l_iErrorCode = luaL_loadbuffer(L, scriptBuffer, total_size, caScriptName);"
+    ]
+  ],
+  "src/xrCore/xr_ini.cpp": [
+    [
+      "    R_ASSERT(F);\n    Sect* Current = nullptr;",
+      "    R_ASSERT(F);\n    // Prevent cyclic or excessive include nesting from exhausting the stack.\n    static thread_local unsigned includeDepth = 0;\n    R_ASSERT2(includeDepth < 128, \"LTX include depth exceeded; possible cyclic include\");\n    struct IncludeDepthGuard\n    {\n        unsigned& depth;\n        explicit IncludeDepthGuard(unsigned& value) : depth(value) { ++depth; }\n        ~IncludeDepthGuard() { --depth; }\n    } includeGuard(includeDepth);\n    Sect* Current = nullptr;"
+    ]
+  ],
+  "src/xrEngine/IGame_Level.cpp": [
+    [
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    IReader& fs = *LL_Stream;",
+      "    IReader* LL_Stream = FS.r_open(\"$level$\", \"level\");\n    R_ASSERT2(LL_Stream, \"Missing level geometry stream: $level$/level\");\n    Msg(\"* World load: level index %u, stream bytes %zu\", dwNum, LL_Stream->length());\n    IReader& fs = *LL_Stream;"
+    ],
+    [
+      "    FS.r_close(LL_Stream);\n    bReady = true;",
+      "    FS.r_close(LL_Stream);\n    bReady = true;\n    Msg(\"* World load: level resources initialized (index %u)\", dwNum);"
+    ],
+    [
+      "    // Render-level unload\n    GEnv.Render->level_Unload();",
+      "    // Render-level unload\n    Msg(\"* World unload: releasing level render resources\");\n    GEnv.Render->level_Unload();"
+    ],
+    [
+      "    Objects.Unload();\n    IR_Release();",
+      "    Objects.Unload();\n    IR_Release();\n    Msg(\"* World unload: object and input cleanup completed\");"
+    ],
+    [
+      "    hdrLEVEL H;\n    fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));",
+      "    hdrLEVEL H{};\n    const bool headerLoaded = fs.r_chunk_safe(fsL_HEADER, &H, sizeof(H));\n    R_ASSERT2(headerLoaded, \"Missing level header chunk\");"
+    ]
+  ],
+  "src/Layers/xrRenderGL/glTexture.cpp": [
+    [
+      "    size_t img_size = S->length();",
+      "    size_t img_size = S->length();\n    if (img_size < 128)\n    {\n        Msg(\"! Invalid DDS: truncated header: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    R_ASSERT2(!texture.empty(), fn);",
+      "    if (texture.empty())\n    {\n        Msg(\"! Texture decoder returned empty data: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    glGenTextures(1, &pTexture);",
+      "    glGenTextures(1, &pTexture);\n    if (!pTexture)\n    {\n        Msg(\"! Texture allocation failed: %s\", fn);\n        FS.r_close(S);\n        return 0;\n    }"
+    ],
+    [
+      "    u32 mip_cnt = u32(-1); // XXX: write to it when reading with GLI!",
+      "    // All mip levels are uploaded below; estimate memory from decoded payload."
+    ],
+    [
+      "    int img_loaded_lod = is_target_cube(texture.target()) ? 0 : get_texture_load_lod(fn);\n    ret_msize = calc_texture_size(img_loaded_lod, mip_cnt, img_size);",
+      "    const size_t uploaded_bytes = texture.size();\n    ret_msize = static_cast<u32>(uploaded_bytes > 0xffffffffu ? 0xffffffffu : uploaded_bytes);"
+    ],
+    [
+      "int get_texture_load_lod(LPCSTR fn)\n{\n    CInifile::Sect& sect = pSettings->r_section(\"reduce_lod_texture_list\");\n\n    for (const auto& item : sect.Data)\n    {\n        if (strstr(fn, item.first.c_str()))\n        {\n            if (psTextureLOD < 1)\n                return 0;\n            if (psTextureLOD < 3)\n                return 1;\n            return 2;\n        }\n    }\n\n    if (psTextureLOD < 2)\n        return 0;\n    if (psTextureLOD < 4)\n        return 1;\n    return 2;\n}\n\nu32 calc_texture_size(int lod, u32 mip_cnt, size_t orig_size)\n{\n    if (1 == mip_cnt)\n        return orig_size;\n\n    int _lod = lod;\n    float res = float(orig_size);\n\n    while (_lod > 0)\n    {\n        --_lod;\n        res -= res / 1.333f;\n    }\n    return iFloor(res);\n}\n\n",
+      ""
+    ],
+    [
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
+    ],
+    [
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            while (glGetError() != GL_NO_ERROR); // clear errors\n        }",
+      "tex_extent.x, tex_extent.y, tex_extent.z);\n        err = glGetError();\n        if (err != GL_NO_ERROR)\n        {\n            use_storage = false;\n            unsigned retries = 0;\n            while (retries < 16 && glGetError() != GL_NO_ERROR)\n                ++retries;\n            if (retries == 16)\n            {\n                Msg(\"! Persistent GL error during texture allocation: %s\", fn);\n                glDeleteTextures(1, &pTexture);\n                FS.r_close(S);\n                return 0;\n            }\n        }"
+    ]
+  ],
+  "src/xrCore/Animation/SkeletonMotions.cpp": [
+    [
+      "        part_count = MP->r_u16();",
+      "        part_count = MP->r_u16();\n        R_ASSERT3(part_count <= MAX_PARTS, \"Too many motion partitions:\", N);"
+    ],
+    [
+      "            PART.bones.resize(MP->r_u16());",
+      "            const u16 bone_count = MP->r_u16();\n            R_ASSERT3(bone_count <= bones->size(), \"Invalid partition bone count:\", N);\n            PART.bones.resize(bone_count);"
+    ],
+    [
+      "                u16 m_idx = u16(MP->r_u32());",
+      "                const u32 m_idx = MP->r_u32();"
+    ],
+    [
+      "                VERIFY3(*b_it != BI_NONE, \"Can't find bone:\", buf);",
+      "                R_ASSERT3(*b_it != BI_NONE, \"Can't find bone:\", buf);\n                R_ASSERT3(m_idx < rm_bones.size(), \"Invalid motion bone index:\", N);"
+    ],
+    [
+      "    VERIFY(dwCNT < 0x3FFF);",
+      "    R_ASSERT2(dwCNT < 0x3FFF, \"Motion count exceeds MotionID capacity\");"
+    ],
+    [
+      "            VERIFY2(bone_id != BI_NONE, \"Invalid remap index.\");",
+      "            R_ASSERT2(bone_id != BI_NONE && bone_id < bones->size(), \"Invalid remap index.\");"
+    ],
+    [
+      "    MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));",
+      "    const bool motionCountLoaded = MS->r_chunk_safe(0, &dwCNT, sizeof(dwCNT));\n    R_ASSERT3(motionCountLoaded, \"Missing motion count chunk:\", N);"
+    ]
+  ],
+  "src/xrScriptEngine/script_process.cpp": [
+    [
+      "    const u64 deadline = CPU::QPC() + (u64)(ps_script_budget_ms * CPU::qpc_freq / 1000.0);",
+      "    // Guard invalid console/config values before converting to an integer deadline.\n    const float budget = (ps_script_budget_ms >= 0.1f && ps_script_budget_ms <= 50.0f)\n        ? ps_script_budget_ms : 2.0f;\n    const u64 deadline = CPU::QPC() + (u64)(budget * CPU::qpc_freq / 1000.0);"
+    ]
+  ],
+  "src/xrUICore/XML/UIXmlInitBase.cpp": [
+    [
+      "#include \"pch.hpp\"",
+      "#include \"pch.hpp\"\n#include <cmath>"
+    ],
+    [
+      "    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;",
+      "    if (!std::isfinite(pos.x) || !std::isfinite(pos.y) ||\n        !std::isfinite(size.x) || !std::isfinite(size.y))\n    {\n        Msg(\"! Invalid UI geometry in %s: %s\", xml_doc.m_xml_file_name, path);\n        R_ASSERT2(!fatal, \"Invalid UI window geometry\");\n        return false;\n    }\n    pWnd->SetWndPos(pos);\n    pWnd->SetWndSize(size);\n\n    string512 buf;"
+    ]
+  ],
+  "src/xrUICore/ui_base.cpp": [
+    [
+      "    m_scale_.set(float(Device.dwWidth) / UI_BASE_WIDTH, float(Device.dwHeight) / UI_BASE_HEIGHT);\n\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth), float(Device.dwHeight)));",
+      "    // Surface recreation can temporarily expose an empty drawable.\n    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustum.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    m_pp_scale_.set(float(Device.dwWidth) / float(UI_BASE_WIDTH),\n        float(Device.dwHeight) / float(UI_BASE_HEIGHT));\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, float(Device.dwWidth),\n        float(Device.dwHeight)));",
+      "    const float w = Device.dwWidth ? float(Device.dwWidth) : float(UI_BASE_WIDTH);\n    const float h = Device.dwHeight ? float(Device.dwHeight) : float(UI_BASE_HEIGHT);\n    m_pp_scale_.set(w / UI_BASE_WIDTH, h / UI_BASE_HEIGHT);\n    m_2DFrustumPP.CreateFromRect(Frect().set(0.0f, 0.0f, w, h));"
+    ],
+    [
+      "    g_current_font_scale.set(float(Device.dwWidth) / float(Device.dwWidth),\n        float(Device.dwHeight) / float(Device.dwHeight));",
+      "    g_current_font_scale.set(1.0f, 1.0f);"
+    ],
+    [
+      "    return (Device.dwWidth) / float(Device.dwHeight) > (UI_BASE_WIDTH / UI_BASE_HEIGHT + 0.01f);",
+      "    return Device.dwWidth != 0 && Device.dwHeight != 0 &&\n        float(Device.dwWidth) / float(Device.dwHeight) > (float(UI_BASE_WIDTH) / UI_BASE_HEIGHT + 0.01f);"
+    ],
+    [
+      "    float res = (h / w) / (UI_BASE_HEIGHT / UI_BASE_WIDTH);",
+      "    if (w <= 0.0f || h <= 0.0f)\n        return 1.0f;\n    float res = (h / w) / (float(UI_BASE_HEIGHT) / UI_BASE_WIDTH);"
+    ],
+    [
+      "            xr_sprintf(str, \"%s_16\", fn);",
+      "            xr_sprintf(str, \"%s_16.xml\", fn);"
+    ]
+  ],
+  "src/xrGame/MainMenu.cpp": [
+    [
+      "            m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);",
+      "            if (m_startDialog)\n                m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, NULL);\n            else\n                Msg(\"! Main menu reload did not create a dialog\");"
+    ],
+    [
+      "                m_pMB_ErrDlgs.pop_back();\n                xr_delete(msgBox);",
+      "                // Preserve enum-to-template indices when a mod omits a dialog.\n                m_pMB_ErrDlgs.back() = nullptr;\n                xr_delete(msgBox);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);",
+      "    if (static_cast<size_t>(m_NeedErrDialog) < m_pMB_ErrDlgs.size() && m_pMB_ErrDlgs[m_NeedErrDialog])\n        m_pMB_ErrDlgs[m_NeedErrDialog]->ShowDialog(false);\n    else\n        Msg(\"! Main menu error dialog is unavailable\");"
+    ],
+    [
+      "        m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);",
+      "        if (m_pMB_ErrDlgs.size() > NoNewPatch && m_pMB_ErrDlgs[NoNewPatch])\n            m_pMB_ErrDlgs[NoNewPatch]->ShowDialog(false);"
+    ],
+    [
+      "    m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());",
+      "    if (m_pMB_ErrDlgs.size() > SessionTerminate && m_pMB_ErrDlgs[SessionTerminate])\n        m_pMB_ErrDlgs[SessionTerminate]->SetText(StringTable().translate(text).c_str());"
+    ],
+    [
+      "    m_pMB_ErrDlgs[LoadingError]->SetText(Text);",
+      "    if (m_pMB_ErrDlgs.size() > LoadingError && m_pMB_ErrDlgs[LoadingError])\n        m_pMB_ErrDlgs[LoadingError]->SetText(Text);"
+    ],
+    [
+      "        CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs[DownloadMPMap];",
+      "        CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs.size() > DownloadMPMap ? m_pMB_ErrDlgs[DownloadMPMap] : nullptr;"
+    ],
+    [
+      "    if (CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs[DownloadMPMap])",
+      "    if (CUIMessageBoxEx* downloadMsg = m_pMB_ErrDlgs.size() > DownloadMPMap ? m_pMB_ErrDlgs[DownloadMPMap] : nullptr)"
+    ],
+    [
+      "void CMainMenu::Show_CTMS_Dialog()\n{\n    if (!m_pMB_ErrDlgs[ConnectToMasterServer])",
+      "void CMainMenu::Show_CTMS_Dialog()\n{\n    if (m_pMB_ErrDlgs.size() <= ConnectToMasterServer || !m_pMB_ErrDlgs[ConnectToMasterServer])"
+    ],
+    [
+      "void CMainMenu::Hide_CTMS_Dialog()\n{\n    if (!m_pMB_ErrDlgs[ConnectToMasterServer])",
+      "void CMainMenu::Hide_CTMS_Dialog()\n{\n    if (m_pMB_ErrDlgs.size() <= ConnectToMasterServer || !m_pMB_ErrDlgs[ConnectToMasterServer])"
+    ]
+  ],
+  "src/xrGame/ui/UIPdaWnd.cpp": [
+    [
+      "    const auto& buttons = *pTab->GetButtonsVector();\n\n    Fvector2 pos;",
+      "    const auto& buttons = *pTab->GetButtonsVector();\n    if (buttons.empty())\n        return;\n\n    Fvector2 pos;"
+    ],
+    [
+      "        CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);",
+      "        if (CurrentGameUI() && CurrentGameUI()->UIMainIngameWnd)\n            CurrentGameUI()->UIMainIngameWnd->SetFlashIconState_(CUIMainIngameWnd::efiPdaTask, false);"
+    ]
+  ],
+  "src/xrGame/UIDialogHolder.cpp": [
+    [
+      "            if ((*it).enabled && (*it).wnd->IsEnabled())",
+      "            if ((*it).enabled && (*it).wnd && (*it).wnd != wnd && (*it).wnd->IsEnabled())"
+    ]
+  ]
+}
